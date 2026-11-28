@@ -64,6 +64,18 @@ describe("guide body (ADR 0117)", () => {
       expect(readGuideBody(`See [this](${href}).`).problems, href).toHaveLength(1);
   });
 
+  it("reports tables and links inside bold, which would show as raw text", () => {
+    expect(readGuideBody("| Model | Uses |\n| --- | --- |\n| One | 20 |").problems).toEqual([
+      "Tables are not supported: use a list instead, one item per line starting with - ",
+    ]);
+    expect(readGuideBody("- **[IQOS ILUMA](/devices):** the classic").problems).toEqual([
+      "A link inside **bold** does not work: put the link outside the bold text",
+    ]);
+    // Bold followed by a link, and a pipe inside a sentence, are fine.
+    expect(readGuideBody("**All-in-one:** [IQOS ILUMA One](/devices)").problems).toEqual([]);
+    expect(readGuideBody("Choose one | or the other.").problems).toEqual([]);
+  });
+
   it("validates the whole guide: plain text, bounded, store links only", () => {
     expect(guideCreateRequestSchema.safeParse(valid).success).toBe(true);
     for (const bad of [

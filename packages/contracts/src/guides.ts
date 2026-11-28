@@ -10,6 +10,8 @@ import { z } from "zod";
  * - anything else is a paragraph;
  * - inside text, `**bold**` and `[link text](/path)`. Links go to store pages only (a path
  *   starting with `/`), so a guide can never send a shopper to another site.
+ * - not supported, and reported as a problem: tables, and a link written inside bold (both
+ *   would show as raw text).
  *
  * The parser is shared by the API (validation), the admin (preview) and the store (rendering),
  * so all three read a guide the same way.
@@ -58,8 +60,12 @@ function parseInline(text: string, problems: string[]): GuideInline[] {
   let last = 0;
   for (const match of text.matchAll(INLINE)) {
     if (match.index > last) out.push({ kind: "text", text: text.slice(last, match.index) });
-    if (match[1] !== undefined) out.push({ kind: "strong", text: match[1] });
-    else {
+    if (match[1] !== undefined) {
+      // A link written inside bold would show as raw text: say so instead of publishing it.
+      if (/\[[^\]\n]+\]\(/.test(match[1]))
+        problems.push("A link inside **bold** does not work: put the link outside the bold text");
+      out.push({ kind: "strong", text: match[1] });
+    } else {
       const href = match[3]!;
       if (!INTERNAL_HREF.test(href) || href.includes("//"))
         problems.push(`Link "${match[2]}" must point to a store page, such as /sticks`);
@@ -85,6 +91,11 @@ export function readGuideBody(body: string): { blocks: GuideBlock[]; problems: s
     .filter(Boolean);
   for (const chunk of chunks) {
     const lines = chunk.split("\n").map((value) => value.trim());
+    // Tables are not part of the format: their pipes would show as text.
+    if (lines.some((value) => /^\|.*\|$/.test(value)))
+      problems.push(
+        "Tables are not supported: use a list instead, one item per line starting with - ",
+      );
     const heading = /^(#{2,3}) +(.+)$/.exec(chunk);
     if (heading && lines.length === 1) {
       blocks.push({ kind: heading[1] === "##" ? "h2" : "h3", text: heading[2]!.trim() });
