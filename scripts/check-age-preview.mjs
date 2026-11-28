@@ -498,11 +498,14 @@ try {
     const html = await response.text();
     const meta = metaOf(html);
     check(response.status === 200, `${agent} gate page: 200`, String(response.status));
-    check(html.includes('property="og:title" content="Iqos Haven"'), `${agent}: generic og:title`);
+    check(
+      html.includes('property="og:title" content="Iqos Haven · Delivery across the UAE"'),
+      `${agent}: generic og:title`,
+    );
     check(html.includes('property="og:site_name" content="Iqos Haven"'), `${agent}: og:site_name`);
     check(
       html.includes(
-        'property="og:description" content="Adults-only store delivering across the UAE. 18+."',
+        'property="og:description" content="Adults-only online store in Dubai. Delivery to all seven emirates, cash on delivery, order online or on WhatsApp. 18+ only."',
       ),
       `${agent}: generic og:description`,
     );
