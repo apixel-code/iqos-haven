@@ -12,7 +12,7 @@ import type { ReactNode } from "react";
 import { LegacyCleanup } from "@/components/legacy-cleanup";
 import { ageGate } from "@/lib/age/runtime";
 import { INDEXABLE_HEADER } from "@/lib/seo-policy";
-import { SITE } from "@/lib/site";
+import { SHARE, SITE } from "@/lib/site";
 
 /**
  * Generic metadata only (architecture §9, ADR 0026): the same store name, description and
@@ -37,10 +37,10 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       type: "website",
       siteName: SITE.name,
-      title: SITE.name,
-      description: SITE.description,
+      title: SHARE.title,
+      description: SHARE.description,
     },
-    twitter: { card: "summary_large_image", title: SITE.name, description: SITE.description },
+    twitter: { card: "summary_large_image", title: SHARE.title, description: SHARE.description },
   };
 }
 

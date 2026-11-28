@@ -11,6 +11,16 @@ export const SITE = {
 } as const;
 
 /**
+ * What a link shared in a chat shows (Open Graph / Twitter), the same for every URL: store facts
+ * only, never a product, a price or a product picture (ADR 0026). Written to make the store's
+ * offer clear at a glance: where it delivers, how to pay, how to order, and the age limit.
+ */
+export const SHARE = {
+  title: `${SITE.name} · Delivery across the UAE`,
+  description: `Adults-only online store in Dubai. Delivery to all seven emirates, cash on delivery, order online or on WhatsApp. ${MINIMUM_AGE}+ only.`,
+} as const;
+
+/**
  * Meta description of a catalogue page (ADR 0114): what the page lists, then how the store
  * delivers. Only pages behind the routing gate use it.
  */
