@@ -32,6 +32,8 @@ Design: ADR 0100 (production on the same VPS as staging, separate everything). F
 
    certbot rewrites the `www` port-80 block to `return 301 https://$host$request_uri`, which sends `http://www` first to `https://www` and only then to the bare domain (two hops). After every `certbot --nginx` run, change that line in the `www.iqoshaven.com` block to `return 301 https://iqoshaven.com$request_uri;`, then `nginx -t && systemctl reload nginx`, and check `curl -sI http://www.iqoshaven.com/sticks` answers one 301 to `https://iqoshaven.com/sticks` (fixed on production 2026-12-07; copy of the previous file in `/root/iqos-production.nginx.bak-20261207`).
 
+   Host hardening (ADR 0122), once per server: `cp nginx-hardening.conf /etc/nginx/conf.d/ih-hardening.conf && nginx -t && systemctl reload nginx` (no nginx version, HSTS on every host), and `X11Forwarding no` in `/etc/ssh/sshd_config.d/00-ih-hardening.conf` (`sshd -t && systemctl reload ssh`). Keep no `*.bak` copies of `env/` files on the server.
+
 5. Release the **same** release file that passed on staging: `./deploy.sh releases/<sha>.env`.
 6. Create the first Owner: `$C run --rm --no-deps api node dist/cli/bootstrap-owner.main.js --email <a> --name "<n>"`. Marina types the password.
 7. Set up backups:
