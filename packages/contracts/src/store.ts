@@ -123,6 +123,8 @@ export const storeProductCardSchema = z.strictObject({
   variantCount: z.number().int().min(1),
   /** No active option has stock. The product stays listed. */
   soldOut: z.boolean(),
+  /** Last change to the product itself; the sitemap's `lastmod`. */
+  updatedAt: z.iso.datetime(),
   image: storeImageSchema.nullable(),
 });
 export type StoreProductCard = z.infer<typeof storeProductCardSchema>;

@@ -1,4 +1,4 @@
-import type { StoreProductResponse } from "@ih/contracts";
+import type { StoreDeliveryResponse, StoreInfoResponse, StoreProductResponse } from "@ih/contracts";
 
 /**
  * What a catalogue page tells a search engine about itself (ADR 0114): the description under a
@@ -18,13 +18,85 @@ export function metaDescription(text: string, max = 155): string {
 /** Integer fils as a decimal amount ("12500" fils → "125.00"); no floating point. */
 const amount = (fils: number) => `${Math.floor(fils / 100)}.${String(fils % 100).padStart(2, "0")}`;
 
-/** schema.org Product with its offer. Prices are the store's own, in AED. */
-export function productJsonLd(product: StoreProductResponse, origin: string) {
+/** "Delivered within 1–2 days" → { min: 1, max: 2 }; null when the text names no day count. */
+export function deliveryDays(etaText: string | null): { min: number; max: number } | null {
+  if (!etaText) return null;
+  const range = /(\d+)\s*(?:[–-]|to)\s*(\d+)\s*(?:working\s+|business\s+)?days?/i.exec(etaText);
+  if (range) return { min: Number(range[1]), max: Number(range[2]) };
+  const single = /(\d+)\s*(?:working\s+|business\s+)?days?/i.exec(etaText);
+  return single ? { min: Number(single[1]), max: Number(single[1]) } : null;
+}
+
+/**
+ * schema.org OfferShippingDetails from the store's own delivery settings (SEO audit 2026-12-06,
+ * finding #5): the one flat fee, or nothing when the price alone reaches free delivery (ADR 0113),
+ * anywhere in the UAE. None while the Owner has not set a fee.
+ */
+export function shippingDetails(delivery: StoreDeliveryResponse, priceFils: number) {
+  if (delivery.feeFils === null) return null;
+  const free = delivery.freeThresholdFils !== null && priceFils >= delivery.freeThresholdFils;
+  const days = deliveryDays(delivery.etaText);
+  const span = (min: number, max: number) => ({
+    "@type": "QuantitativeValue",
+    minValue: min,
+    maxValue: max,
+    unitCode: "DAY",
+  });
+  return {
+    "@type": "OfferShippingDetails",
+    shippingRate: {
+      "@type": "MonetaryAmount",
+      value: amount(free ? 0 : delivery.feeFils),
+      currency: "AED",
+    },
+    shippingDestination: { "@type": "DefinedRegion", addressCountry: "AE" },
+    ...(days
+      ? {
+          deliveryTime: {
+            "@type": "ShippingDeliveryTime",
+            handlingTime: span(0, 0),
+            transitTime: span(days.min, days.max),
+          },
+        }
+      : {}),
+  };
+}
+
+/**
+ * schema.org MerchantReturnPolicy, as the terms state it (section 7, client-approved 2026-11-02):
+ * unopened sealed sticks within 7 days of delivery. Devices are only exchanged when faulty, which
+ * is not a return window, so they carry none.
+ */
+export function returnPolicy(type: StoreProductResponse["type"]) {
+  if (type !== "sticks") return null;
+  return {
+    "@type": "MerchantReturnPolicy",
+    applicableCountry: "AE",
+    returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+    merchantReturnDays: 7,
+  };
+}
+
+/**
+ * schema.org Product with its offer. Prices are the store's own, in AED. `delivery` adds the
+ * offer's shipping details when the store's delivery settings could be read.
+ */
+export function productJsonLd(
+  product: StoreProductResponse,
+  origin: string,
+  delivery: StoreDeliveryResponse | null = null,
+) {
   const url = new URL(`/p/${product.slug}`, origin).toString();
   const prices = product.variants.map((variant) => variant.priceFils);
   const low = Math.min(...prices);
   const high = Math.max(...prices);
   const availability = `https://schema.org/${product.soldOut ? "OutOfStock" : "InStock"}`;
+  const shipping = delivery ? shippingDetails(delivery, low) : null;
+  const returns = returnPolicy(product.type);
+  const terms = {
+    ...(shipping ? { shippingDetails: shipping } : {}),
+    ...(returns ? { hasMerchantReturnPolicy: returns } : {}),
+  };
   return {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -53,6 +125,7 @@ export function productJsonLd(product: StoreProductResponse, origin: string) {
             priceCurrency: "AED",
             availability,
             itemCondition: "https://schema.org/NewCondition",
+            ...terms,
           }
         : {
             "@type": "AggregateOffer",
@@ -62,6 +135,7 @@ export function productJsonLd(product: StoreProductResponse, origin: string) {
             offerCount: prices.length,
             priceCurrency: "AED",
             availability,
+            ...terms,
           },
   };
 }
@@ -83,9 +157,38 @@ export function breadcrumbJsonLd(
   };
 }
 
-/** schema.org Organization and WebSite for the home page (ADR 0119): the store's name, address and logo. */
-export function storeJsonLd(origin: string, siteName: string) {
+/**
+ * The Owner's social links that point at a real profile. A bare platform address
+ * ("https://www.instagram.com/") is a placeholder, not the store's page: the footer hides it and
+ * the structured data leaves it out (SEO audit 2026-12-06).
+ */
+export function socialProfiles(social: StoreInfoResponse["social"]): StoreInfoResponse["social"] {
+  const profile = (link: string | null) => {
+    if (!link) return null;
+    try {
+      return new URL(link).pathname.replace(/\/+$/, "") === "" ? null : link;
+    } catch {
+      return null;
+    }
+  };
+  return {
+    instagram: profile(social.instagram),
+    tiktok: profile(social.tiktok),
+    facebook: profile(social.facebook),
+  };
+}
+
+/**
+ * schema.org Organization and WebSite for the home page (ADR 0119): the store's name, address and
+ * logo, and its social profiles as `sameAs` once the Owner has entered real ones.
+ */
+export function storeJsonLd(
+  origin: string,
+  siteName: string,
+  social: StoreInfoResponse["social"] = { instagram: null, tiktok: null, facebook: null },
+) {
   const url = new URL("/", origin).toString();
+  const profiles = Object.values(socialProfiles(social)).filter((link): link is string => !!link);
   return [
     {
       "@context": "https://schema.org",
@@ -94,6 +197,7 @@ export function storeJsonLd(origin: string, siteName: string) {
       url,
       logo: new URL("/icon.png", origin).toString(),
       areaServed: { "@type": "Country", name: "United Arab Emirates" },
+      ...(profiles.length ? { sameAs: profiles } : {}),
     },
     { "@context": "https://schema.org", "@type": "WebSite", name: siteName, url },
   ];

@@ -94,6 +94,8 @@ export interface StoreProductCardRow {
   compareAtPriceFils: number | null;
   variantCount: number;
   soldOut: boolean;
+  /** Last change to the product itself (sitemap `lastmod`). */
+  updatedAt: Date;
   image: StoreImageRow | null;
 }
 
@@ -205,7 +207,7 @@ export async function listStoreProducts(
         c.name AS "categoryName", c.slug AS "categorySlug",
         p.puff_count AS "puffCount", p.is_new AS "isNew",
         s.price_from::int AS "priceFromFils", s.variant_count::int AS "variantCount",
-        NOT s.in_stock AS "soldOut",
+        NOT s.in_stock AS "soldOut", p.updated_at AS "updatedAt",
         CASE WHEN p.compare_at_price_fils > s.price_from
           THEN p.compare_at_price_fils::int END AS "compareAtPriceFils"
       ${PRODUCT_FROM}
@@ -422,7 +424,7 @@ export async function readStoreProductCards(
       c.name AS "categoryName", c.slug AS "categorySlug",
       p.puff_count AS "puffCount", p.is_new AS "isNew",
       s.price_from::int AS "priceFromFils", s.variant_count::int AS "variantCount",
-      NOT s.in_stock AS "soldOut",
+      NOT s.in_stock AS "soldOut", p.updated_at AS "updatedAt",
       CASE WHEN p.compare_at_price_fils > s.price_from
         THEN p.compare_at_price_fils::int END AS "compareAtPriceFils",
       (SELECT jsonb_build_object('alt', i.alt, 'width', i.width, 'height', i.height,

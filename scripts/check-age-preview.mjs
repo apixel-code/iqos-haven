@@ -111,6 +111,7 @@ const card = (name, overrides = {}) => ({
   compareAtPriceFils: null,
   variantCount: 4,
   soldOut: false,
+  updatedAt: "2026-11-12T08:00:00.000Z",
   image: null,
   ...overrides,
 });
@@ -1297,8 +1298,13 @@ try {
   seoPolicy = { indexing: "catalogue" };
   const robotsOpen = await (await get("/robots.txt")).text();
   check(/^Allow: \/$/m.test(robotsOpen), "catalogue: robots allows the store");
-  for (const path of ["/cart", "/checkout", "/search", "/wishlist", "/track", "/age-check"])
+  for (const path of ["/cart", "/checkout", "/search", "/wishlist", "/track"])
     check(robotsOpen.includes(`Disallow: ${path}`), `catalogue: robots disallows ${path}`);
+  // The age check answers noindex; a crawler must be allowed to fetch it to see that.
+  check(
+    !robotsOpen.includes("Disallow: /age-check"),
+    "catalogue: robots lets crawlers read the age check",
+  );
   check(
     robotsOpen.includes(`Sitemap: ${ORIGIN}/sitemap.xml`),
     "catalogue: robots names the sitemap",
@@ -1322,6 +1328,21 @@ try {
     "/terms",
   ])
     check(mapOpen.includes(`<loc>${ORIGIN}${path}</loc>`), `catalogue: sitemap lists ${path}`);
+  // lastmod only where the store knows the page's own last change (products and guides).
+  check(
+    /<loc>[^<]*\/p\/orbe-halo-grape<\/loc>\s*<lastmod>2026-11-12T08:00:00.000Z<\/lastmod>/.test(
+      mapOpen,
+    ),
+    "catalogue: a product carries its lastmod",
+  );
+  check(
+    /<loc>[^<]*\/guides\/orbe-halo-guide<\/loc>\s*<lastmod>/.test(mapOpen),
+    "catalogue: a guide carries its lastmod",
+  );
+  check(
+    !/<loc>[^<]*\/terms<\/loc>\s*<lastmod>/.test(mapOpen),
+    "catalogue: a page without a known change date has no lastmod",
+  );
   check(!mapOpen.includes("empty-brand"), "catalogue: sitemap skips a brand without products");
   // Pictures: a product with one names its stable address, never a signed storage link.
   check(

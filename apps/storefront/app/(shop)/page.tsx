@@ -21,7 +21,7 @@ import { storeJsonLd } from "@/lib/seo-data";
 import { readSeoPolicy } from "@/lib/seo-policy";
 import { pageDescription, SITE } from "@/lib/site";
 import { TYPE_PAGES } from "@/lib/store/listing";
-import { storeHome, storeRead } from "@/lib/store/server";
+import { storeHome, storeInfo, storeRead } from "@/lib/store/server";
 
 type Card = StoreProductCard;
 
@@ -164,9 +164,9 @@ export default async function HomePage() {
   return (
     <>
       {offered &&
-        storeJsonLd(ageGate().runtime.origins[0]!, SITE.name).map((data) => (
-          <JsonLd key={data["@type"]} data={data} />
-        ))}
+        storeJsonLd(ageGate().runtime.origins[0]!, SITE.name, (await storeInfo()).social).map(
+          (data) => <JsonLd key={data["@type"]} data={data} />,
+        )}
       <HeroCarousel slides={content.heroSlides.length ? content.heroSlides : [DEFAULT_SLIDE]} />
       <HomeCategories tiles={tiles} />
       <ProductSection

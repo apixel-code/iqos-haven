@@ -17,7 +17,7 @@ import { ProductRail } from "@/components/product-card";
 import { ageGate } from "@/lib/age/runtime";
 import { breadcrumbJsonLd, metaDescription, productJsonLd } from "@/lib/seo-data";
 import { readSeoPolicy } from "@/lib/seo-policy";
-import { SITE } from "@/lib/site";
+import { SITE, pageTitle } from "@/lib/site";
 import { relatedProducts, TYPE_PAGES } from "@/lib/store/listing";
 import { offeredOptions } from "@/lib/store/selection";
 import { StoreApiError } from "@/lib/store/api";
@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const product = await productOf((await params).slug);
   if (!product) return { title: SITE.name };
   return {
-    title: `${product.seo.title ?? product.name} · ${SITE.name}`,
+    title: pageTitle(product.seo.title ?? product.name),
     // The Owner's own text, else the start of the product description.
     description: product.seo.description ?? metaDescription(product.description),
     // The current slug, also when reached through a former one (step 101).
@@ -166,9 +166,16 @@ export default async function ProductPage({ params }: Props) {
   // Structured data only while the Owner offers the catalogue to search engines (ADR 0114).
   const offered = (await readSeoPolicy()).indexing === "catalogue";
   const origin = ageGate().runtime.origins[0]!;
+  // Shipping details in the offer (SEO audit finding #5); an extra the page renders without.
+  const delivery = offered
+    ? await storeRead((api, shopper) => api.delivery(shopper)).catch((error: unknown) => {
+        if (error instanceof StoreApiError) return null;
+        throw error;
+      })
+    : null;
   return (
     <>
-      {offered && <JsonLd data={productJsonLd(product, origin)} />}
+      {offered && <JsonLd data={productJsonLd(product, origin, delivery)} />}
       {offered && <JsonLd data={breadcrumbJsonLd(trail, origin)} />}
       <Breadcrumbs trail={trail} />
       <div className="pdp">

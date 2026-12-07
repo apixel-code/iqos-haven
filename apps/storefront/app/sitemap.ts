@@ -21,10 +21,15 @@ export const dynamic = "force-dynamic";
 /** 48 products a page: room for 4,800 products before the list is cut short. */
 const MAX_PRODUCT_PAGES = 100;
 
-/** A page of the sitemap; a product page names its stable picture address (`/p/<slug>/image`). */
+/**
+ * A page of the sitemap; a product page names its stable picture address (`/p/<slug>/image`).
+ * `lastModified` only where the store knows when the page's own content last changed
+ * (products and guides); other pages carry none rather than a made-up date.
+ */
 interface Entry {
   path: string;
   image?: boolean;
+  lastModified?: string;
 }
 
 async function catalogueEntries(): Promise<Array<string | Entry>> {
@@ -48,7 +53,10 @@ async function catalogueEntries(): Promise<Array<string | Entry>> {
   ]);
   const paths: Array<string | Entry> = [
     ...CATALOGUE_STATIC_PAGES,
-    ...guides.items.map((guide) => `/guides/${guide.slug}`),
+    ...guides.items.map((guide) => ({
+      path: `/guides/${guide.slug}`,
+      lastModified: guide.updatedAt,
+    })),
     ...servedEmirates(delivery).map((place) => `/delivery/${place.slug}`),
     // Arabic pages (ADR 0120): the same served emirates, and categories with an Arabic heading.
     ...servedEmirates(delivery).map((place) => `/ar/delivery/${place.slug}`),
@@ -67,7 +75,11 @@ async function catalogueEntries(): Promise<Array<string | Entry>> {
     });
     // The picture address redirects to a fresh signed link: storage links expire in minutes.
     paths.push(
-      ...items.map((product) => ({ path: `/p/${product.slug}`, image: product.image !== null })),
+      ...items.map((product) => ({
+        path: `/p/${product.slug}`,
+        image: product.image !== null,
+        lastModified: product.updatedAt,
+      })),
     );
     if (!nextCursor) break;
     cursor = nextCursor;
@@ -85,8 +97,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...INDEXABLE_PATHS,
   ];
   return entries.map((entry) => {
-    const { path, image } = typeof entry === "string" ? { path: entry, image: false } : entry;
+    const { path, image, lastModified } = typeof entry === "string" ? { path: entry } : entry;
     const url = new URL(path, origin).toString();
-    return image ? { url, images: [`${url}/image`] } : { url };
+    return {
+      url,
+      ...(lastModified ? { lastModified } : {}),
+      ...(image ? { images: [`${url}/image`] } : {}),
+    };
   });
 }

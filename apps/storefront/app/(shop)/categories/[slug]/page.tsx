@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { arabicCategory, languageAlternates } from "@/lib/ar";
 import { notFound, permanentRedirect } from "next/navigation";
 import { metaDescription } from "@/lib/seo-data";
-import { pageDescription, SITE } from "@/lib/site";
+import { SITE, pageDescription, pageTitle } from "@/lib/site";
 import { storeRead } from "@/lib/store/server";
 import { guideTopicOf, RelatedGuides } from "@/components/related-guides";
 import { ListingPage } from "../../listing-page";
@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const category = await categoryOf((await params).slug);
   if (!category) return { title: SITE.name };
   return {
-    title: `${category.seo.title ?? category.name} · ${SITE.name}`,
+    title: pageTitle(category.seo.title ?? category.name),
     description:
       category.seo.description ??
       (category.description

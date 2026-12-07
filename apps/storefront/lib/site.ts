@@ -20,6 +20,19 @@ export const SHARE = {
   description: `Adults-only online store in Dubai. Delivery to all seven emirates, cash on delivery, order online or on WhatsApp. ${MINIMUM_AGE}+ only.`,
 } as const;
 
+/** Longest title a search result shows in full (about 60 characters). */
+export const TITLE_MAX = 60;
+
+/**
+ * A page's `<title>`: its own title plus " · Iqos Haven" while that still fits a search result;
+ * otherwise the page's title alone, so the part that names the page is never cut (SEO audit
+ * 2026-12-06: 47 of 84 product titles ran past 60 characters with the suffix).
+ */
+export function pageTitle(title: string): string {
+  const full = `${title} · ${SITE.name}`;
+  return full.length <= TITLE_MAX ? full : title;
+}
+
 /**
  * Meta description of a catalogue page (ADR 0114): what the page lists, then how the store
  * delivers. Only pages behind the routing gate use it.
