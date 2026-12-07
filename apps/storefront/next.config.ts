@@ -5,6 +5,26 @@ const securityHeaders = [
   { key: "Referrer-Policy", value: "no-referrer" },
   { key: "X-Frame-Options", value: "DENY" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+  // Report-only for now (security report 2026-11-16, ADR 0122): browsers log what the policy
+  // would block, nothing is blocked. Inline scripts are the age gate's and Next.js's own plus
+  // the GTM snippet; Google Tag Manager / Analytics are the only third parties. Images come
+  // from the signed media host, whose name differs per environment, hence `https:`.
+  {
+    key: "Content-Security-Policy-Report-Only",
+    value: [
+      "default-src 'self'",
+      "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com",
+      "style-src 'self' 'unsafe-inline'",
+      "img-src 'self' data: blob: https:",
+      "font-src 'self' data:",
+      "connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com",
+      "frame-src https://www.googletagmanager.com",
+      "object-src 'none'",
+      "base-uri 'self'",
+      "form-action 'self'",
+      "frame-ancestors 'none'",
+    ].join("; "),
+  },
 ];
 // `X-Robots-Tag: noindex` is set by the routing proxy for every page the Owner's indexing policy
 // does not offer (ADRs 0079, 0114), so it is not a static header here.

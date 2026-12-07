@@ -117,3 +117,7 @@ It restores into a throwaway container with no network, prints the counts and th
 Never restore over the live volume. Record the target time, the incident ID and the measured RPO/RTO.
 
 Never run `docker compose down -v` or `docker volume rm` here: it deletes the staging database and media.
+
+## Staging admin password (ADR 0122)
+
+`admin-staging.iqoshaven.com` sits behind nginx basic auth (user `staging`; password in `/root/ih-staging-admin-basic-auth.txt`, hash in `/etc/nginx/ih-staging-admin.htpasswd`); `/health` stays open for `deploy.sh`. A new password: `openssl passwd -apr1 '<new>'` into the htpasswd file as `staging:<hash>`, update the text file, `nginx -t && systemctl reload nginx`. After re-rendering the staging site with `render-nginx.sh`, add the `auth_basic` lines and the open `location = /health` back to the admin server block.
