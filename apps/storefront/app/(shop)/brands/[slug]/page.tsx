@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import { metaDescription } from "@/lib/seo-data";
-import { pageDescription, SITE } from "@/lib/site";
+import { SITE, pageDescription, pageTitle } from "@/lib/site";
 import { storeRead } from "@/lib/store/server";
 import { guideTopicOf, RelatedGuides } from "@/components/related-guides";
 import { ListingPage } from "../../listing-page";
@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const brand = await brandOf((await params).slug);
   if (!brand) return { title: SITE.name };
   return {
-    title: `${brand.seo.title ?? brand.name} · ${SITE.name}`,
+    title: pageTitle(brand.seo.title ?? brand.name),
     description:
       brand.seo.description ??
       (brand.description ? metaDescription(brand.description) : pageDescription(`${brand.name}.`)),

@@ -81,7 +81,7 @@ function matchedSql(term: SearchTerm, mode: MatchMode) {
       c.name AS "categoryName", c.slug AS "categorySlug",
       p.puff_count AS "puffCount", p.is_new AS "isNew",
       s.price_from::int AS "priceFromFils", s.variant_count::int AS "variantCount",
-      NOT s.in_stock AS "soldOut",
+      NOT s.in_stock AS "soldOut", p.updated_at AS "updatedAt",
       CASE WHEN p.compare_at_price_fils > s.price_from
         THEN p.compare_at_price_fils::int END AS "compareAtPriceFils",
       s.nicotine, ${rank} AS rank,
@@ -250,7 +250,7 @@ export async function searchStoreProducts(
         WITH m AS (${matched})
         SELECT m.id, m.slug, m.name, m.type, m."brandName", m."brandSlug", m."categoryName",
           m."categorySlug", m."puffCount", m."isNew", m."priceFromFils", m."variantCount",
-          m."soldOut", m."compareAtPriceFils", ${order.key} AS "cursorKey",
+          m."soldOut", m."updatedAt", m."compareAtPriceFils", ${order.key} AS "cursorKey",
           (SELECT jsonb_build_object('alt', i.alt, 'width', i.width, 'height', i.height,
               'derivativeKeys', a.derivative_keys)
             FROM product_images i JOIN media_assets a ON a.id=i.media_asset_id

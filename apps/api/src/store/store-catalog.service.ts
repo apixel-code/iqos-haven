@@ -102,6 +102,7 @@ export class StoreCatalogService {
       compareAtPriceFils: row.compareAtPriceFils,
       variantCount: row.variantCount,
       soldOut: row.soldOut,
+      updatedAt: new Date(row.updatedAt).toISOString(),
       image: row.image ? await this.image(row.image) : null,
     };
   }

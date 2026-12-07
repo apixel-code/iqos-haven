@@ -412,6 +412,9 @@ describe("gated store catalogue reads (real API, PostgreSQL, Ed25519 ticket)", (
       variantCount: 3,
       soldOut: false,
     });
+    // The product's own last change, for the sitemap's lastmod.
+    expect(new Date(card!.updatedAt).toISOString()).toBe(card!.updatedAt);
+    expect(Date.now() - Date.parse(card!.updatedAt)).toBeLessThan(10 * 60_000);
     expect(card!.image?.urls.thumb).toContain(seeded.assets[0]!);
   });
 

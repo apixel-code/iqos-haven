@@ -17,7 +17,7 @@ import { guideTopicOf, RelatedGuides } from "@/components/related-guides";
 import { ageGate } from "@/lib/age/runtime";
 import { breadcrumbJsonLd, guideJsonLd } from "@/lib/seo-data";
 import { readSeoPolicy } from "@/lib/seo-policy";
-import { SITE } from "@/lib/site";
+import { SITE, pageTitle } from "@/lib/site";
 import { storeRead } from "@/lib/store/server";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -47,7 +47,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const guide = await guideOf((await params).slug);
   if (!guide) return { title: SITE.name };
   return {
-    title: `${guide.title} · ${SITE.name}`,
+    title: pageTitle(guide.title),
     description: guide.summary,
     alternates: { canonical: `/guides/${guide.slug}` },
   };
