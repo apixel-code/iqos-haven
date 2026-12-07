@@ -11,6 +11,7 @@ import { headers } from "next/headers";
 import type { ReactNode } from "react";
 import { LegacyCleanup } from "@/components/legacy-cleanup";
 import { ageGate } from "@/lib/age/runtime";
+import { analyticsEnabled, GTM_ID, gtmNoscriptSrc, gtmSnippet } from "@/lib/analytics";
 import { INDEXABLE_HEADER } from "@/lib/seo-policy";
 import { SHARE, SITE } from "@/lib/site";
 
@@ -63,12 +64,26 @@ export const viewport: Viewport = {
 const RELOAD_STARTS_AT_TOP = `(function(){try{if(!("scrollRestoration" in history))return;var h=history;addEventListener("pagehide",function(){h.scrollRestoration="manual"});var n=performance.getEntriesByType("navigation")[0];var reload=n&&n.type==="reload";var top=function(){if(reload)window.scrollTo(0,0)};top();document.addEventListener("DOMContentLoaded",top);addEventListener("load",function(){top();setTimeout(function(){h.scrollRestoration="auto"},0)})}catch(e){}})();`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
+  // Google Tag Manager on the production storefront only (lib/analytics.ts).
+  const gtm = analyticsEnabled(ageGate().runtime.origins[0]);
   return (
     <html lang="en">
       <head>
+        {gtm && <script dangerouslySetInnerHTML={{ __html: gtmSnippet(GTM_ID) }} />}
         <script dangerouslySetInnerHTML={{ __html: RELOAD_STARTS_AT_TOP }} />
       </head>
       <body>
+        {gtm && (
+          <noscript>
+            <iframe
+              src={gtmNoscriptSrc(GTM_ID)}
+              height="0"
+              width="0"
+              style={{ display: "none", visibility: "hidden" }}
+              title="Google Tag Manager"
+            />
+          </noscript>
+        )}
         <LegacyCleanup />
         {children}
       </body>
