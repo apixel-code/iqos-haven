@@ -67,7 +67,9 @@ Every night at 22:00 UTC (02:00 Dubai), the `ih-backup@staging` systemd timer ru
 
 1. The `ops` container writes an encrypted set to `backups/` (ADR 0098), keeping 30 days.
 2. `rclone` copies that sealed set to Google Drive (`gdrive:iqos-haven-backups/<env>`).
-3. Remote sets older than 31 days are removed.
+3. Remote sets older than 31 days (by the UTC time in the set name) are removed with one `rclone purge` per set. rclone is capped at 4 requests a second: the `gdrive` remote uses rclone's shared Google client, whose Drive quota is small; walking every file for retention hit `rateLimitExceeded` and left expired sets behind (fixed 2026-12-07).
+
+Script changes in `infra/vps` are not deployed by `deploy.sh`: copy the file to `/opt/iqos-<env>/` on the server yourself.
 
 Once per environment:
 
