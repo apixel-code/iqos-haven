@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { arabicCategory, languageAlternates } from "@/lib/ar";
 import { TYPE_PAGES } from "@/lib/store/listing";
 import { pageDescription, SITE } from "@/lib/site";
 import { RelatedGuides } from "@/components/related-guides";
@@ -9,7 +8,7 @@ const PAGE = TYPE_PAGES.device;
 export const metadata: Metadata = {
   title: `${PAGE.title} · ${SITE.name}`,
   description: pageDescription("IQOS ILUMA devices in every colour."),
-  alternates: languageAlternates(PAGE.path, "en"),
+  alternates: { canonical: PAGE.path },
 };
 
 export default function DevicesPage({

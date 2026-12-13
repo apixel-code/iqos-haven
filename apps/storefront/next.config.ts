@@ -71,6 +71,14 @@ const nextConfig: NextConfig = {
         destination: `/categories/${model}`,
         permanent: true,
       })),
+      // The Arabic pages were removed (ADR 0123); each old address goes to its English page.
+      { source: "/ar", destination: "/", permanent: true },
+      { source: "/ar/:page(sticks|devices|delivery)", destination: "/:page", permanent: true },
+      {
+        source: "/ar/:section(categories|delivery)/:slug([a-z0-9-]+)",
+        destination: "/:section/:slug",
+        permanent: true,
+      },
     ];
   },
   async headers() {

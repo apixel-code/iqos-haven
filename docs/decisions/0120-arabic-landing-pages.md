@@ -1,6 +1,6 @@
 # 0120 — Arabic landing pages
 
-- Status: Accepted
+- Status: Superseded by ADR 0123 (pages removed 2026-12-13)
 - Date: 2026-11-14
 - Decided by: Marina (chose the smaller option: main pages in Arabic, not the whole store)
 

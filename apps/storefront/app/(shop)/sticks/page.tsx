@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { arabicCategory, languageAlternates } from "@/lib/ar";
 import { TYPE_PAGES } from "@/lib/store/listing";
 import { pageDescription, SITE } from "@/lib/site";
 import { RelatedGuides } from "@/components/related-guides";
@@ -9,7 +8,7 @@ const PAGE = TYPE_PAGES.sticks;
 export const metadata: Metadata = {
   title: `${PAGE.title} · ${SITE.name}`,
   description: pageDescription("TEREA sticks for IQOS ILUMA, by version and flavour."),
-  alternates: languageAlternates(PAGE.path, "en"),
+  alternates: { canonical: PAGE.path },
 };
 
 export default function SticksPage({
