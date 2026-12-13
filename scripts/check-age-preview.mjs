@@ -48,11 +48,6 @@ const RESTRICTED = [
   "/guides/orbe-halo-guide",
   "/delivery",
   "/delivery/dubai",
-  "/ar",
-  "/ar/sticks",
-  "/ar/devices",
-  "/ar/delivery",
-  "/ar/delivery/dubai",
 ];
 // Words from the product URLs above: they must never come back in a body or in metadata.
 const PRODUCT_TOKENS = /halo|orbe|grape/i;
@@ -1322,9 +1317,6 @@ try {
     "/delivery",
     "/delivery/dubai",
     "/delivery/sharjah",
-    "/ar",
-    "/ar/sticks",
-    "/ar/delivery/dubai",
     "/terms",
   ])
     check(mapOpen.includes(`<loc>${ORIGIN}${path}</loc>`), `catalogue: sitemap lists ${path}`);
@@ -1432,31 +1424,34 @@ try {
     /<script type="application\/ld\+json">[^<]*"@type":"Organization"/.test(homeOpen),
     "catalogue: the home page names the store in structured data",
   );
-  // Arabic pages (ADR 0120): right-to-left, Arabic headings, the same facts, paired by hreflang.
-  const arHome = await get("/ar", verified);
-  const arHomeHtml = await arHome.text();
+  // The Arabic pages were removed (ADR 0123): old addresses lead to the English page, nothing
+  // names an Arabic version any more.
+  for (const [from, to] of [
+    ["/ar", "/"],
+    ["/ar/sticks", "/sticks"],
+    ["/ar/devices", "/devices"],
+    ["/ar/delivery", "/delivery"],
+    ["/ar/delivery/dubai", "/delivery/dubai"],
+    ["/ar/categories/terea-japan", "/categories/terea-japan"],
+  ]) {
+    const moved = await get(from, verified);
+    check(
+      moved.status === 308 &&
+        new URL(moved.headers.get("location"), ORIGIN).href === new URL(to, ORIGIN).href,
+      `catalogue: ${from} redirects permanently to ${to}`,
+    );
+  }
   check(
-    arHome.status === 200 &&
-      arHomeHtml.includes('lang="ar" dir="rtl"') &&
-      arHomeHtml.includes("أعواد تيريا"),
-    "catalogue: the Arabic home renders right to left",
+    (await get("/ar/unknown", verified)).status === 404,
+    "catalogue: an unknown /ar address is not found",
   );
-  const arDubai = await (await get("/ar/delivery/dubai", verified)).text();
-  check(
-    arDubai.includes("دبي") &&
-      arDubai.includes("Synthetic area") &&
-      !arDubai.includes("Other area"),
-    "catalogue: the Arabic emirate page lists its own areas",
-  );
-  check(
-    (await get("/ar/categories/disposables", verified)).status === 404,
-    "catalogue: no Arabic page for a category without an Arabic heading",
-  );
+  check(!mapOpen.includes(`${ORIGIN}/ar`), "catalogue: the sitemap lists no Arabic page");
   const sticksEn = await (await get("/sticks", verified)).text();
   check(
-    sticksEn.includes(`hrefLang="ar" href="${ORIGIN}/ar/sticks"`) &&
-      sticksEn.includes(`hrefLang="x-default" href="${ORIGIN}/sticks"`),
-    "catalogue: the English page names its Arabic twin (hreflang)",
+    !/hreflang=/i.test(sticksEn) &&
+      !sticksEn.includes('href="/ar"') &&
+      sticksEn.includes(`rel="canonical" href="${ORIGIN}/sticks"`),
+    "catalogue: the sticks page is English only, with its own canonical",
   );
   const guides = await (await get("/guides", verified)).text();
   check(

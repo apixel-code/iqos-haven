@@ -6,17 +6,17 @@
 - Release: production and staging run **75b2caf** (ADR 0122, CSP report-only headers; deployed 2026-12-13 after backup `ih-backup-20261213T112556Z`). No open PRs.
 - Catalogue: 84 published products — 26 IQOS device colours (ADR 0112, six model categories) and 58 TEREA flavours in seven edition categories (ADR 0110; Japan 16). Each TEREA page has its own text and SEO title (`TEREA <flavour> <edition> Edition – Buy in Dubai & UAE`); admin SEO report 0 issues. IQOS BONDS not sold; the 200-product target is dropped.
 - Delivery (ADR 0113): AED 20 flat, free from AED 400 after coupon, "Delivered within 1–2 days"; areas in all seven emirates (Dubai 25, one each elsewhere).
-- SEO: policy `catalogue` since 2026-11-14 (ADR 0114); verified Google/Bing crawlers read catalogue pages, visitors still pass the age gate. Sitemap ~152 addresses (products with picture and `lastmod`, categories, brands, 10 guides, delivery pages per emirate, 24 Arabic pages under `/ar`, ADR 0120). Search Console verified and sitemap submitted (Marina). Analytics: GTM GTM-M2VQ9GCR, GA4 G-RMJQX899DZ (production storefront only).
+- SEO: policy `catalogue` since 2026-11-14 (ADR 0114); verified Google/Bing crawlers read catalogue pages, visitors still pass the age gate. Sitemap ~128 addresses (products with picture and `lastmod`, categories, brands, 10 guides, delivery pages per emirate; English only, ADR 0123). Search Console verified and sitemap submitted (Marina). Analytics: GTM GTM-M2VQ9GCR, GA4 G-RMJQX899DZ (production storefront only).
 - SEO audit 2026-12-06 (https://claude.ai/artifact/JMwZkyU72kws7cEppkm6mp): #1 (TEREA duplicates), #4, #5, #9, #10, #11 done and live. Off-page kit for Marina: https://claude.ai/artifact/KL72cqzXJ6RjkjGqPoneow.
 - Branch: `main`. Checks: docs/verification.md.
 
 ## Next action
 
-**NEXT:** no queued task. Ask Marina what comes next. Candidates:
+**NEXT:** deploy the release with ADR 0123 (Arabic pages removed, `/ar/*` → English 308) when Marina asks. Then keyword research: Marina sends Semrush and Search Console exports; map keywords to pages (one keyword, one page). Candidates:
 
 - Security (ADR 0122): server side done 2026-12-07 — HSTS one year on every host, `server_tokens off`, `X11Forwarding no`, `worker.env.bak` removed, staging admin basic auth (`/health` open). CSP report-only live since 2026-12-13 (release 75b2caf). Kernel/libc reboot done 2026-12-13 (kernel 6.8.0-155). Left: enforce CSP once the console shows no violations.
 - Next two guides: week of 2026-12-14 (10 published).
-- SEO audit items waiting on Marina/client: #2 reviews from delivered orders, #3 real social profiles in Admin → Settings (footer icons and `sameAs` appear only then), #6 FAQ block content per product type, #7 Arabic header/footer/cards + native review of `apps/storefront/lib/ar.ts`, #8 About page details. Also street address and hours.
+- SEO audit items waiting on Marina/client: #2 reviews from delivered orders, #3 real social profiles in Admin → Settings (footer icons and `sameAs` appear only then), #6 FAQ block content per product type, #7 dropped (Arabic pages removed, ADR 0123), #8 About page details. Also street address and hours.
 - Marina to report back: Rich Results Test on one product page; Search Console "Indexed, though blocked by robots.txt" should reach 0 after recrawl; the "Why pages aren't indexed" table.
 - Optional (Marina: not now): faster Drive backups — the client's own Google OAuth client for rclone, or one tar per set.
 
@@ -62,7 +62,7 @@ None. Client to fill in when available: trade licence number, street address, ho
 ## Steps done (summary)
 
 - Steps 1–127 of the roadmap, the parity gaps (G-_/V-_ , ADR 0080–0097) and the launch work are merged on `main`; per-step detail is in git history (`git log --grep "step("`), the ADRs and docs/verification.md.
-- Post-launch: heated-tobacco catalogue (ADR 0101), payment choice/invoice logo (0110–0111), device colours (0112), free-delivery threshold (0113), catalogue indexing (0114), crawler budget (0115), category/brand text (0116), guides (0117), delivery pages per emirate (0118), guide links + store data (0119), Arabic pages (0120), SEO audit fixes (0121); host hardening + CSP report-only (0122); GTM (#216); backup retention fix (#219).
+- Post-launch: heated-tobacco catalogue (ADR 0101), payment choice/invoice logo (0110–0111), device colours (0112), free-delivery threshold (0113), catalogue indexing (0114), crawler budget (0115), category/brand text (0116), guides (0117), delivery pages per emirate (0118), guide links + store data (0119), Arabic pages (0120), SEO audit fixes (0121); host hardening + CSP report-only (0122), Arabic pages removed (0123, not deployed yet); GTM (#216); backup retention fix (#219).
 
 ## Known deviations
 
@@ -81,6 +81,7 @@ Unfinished: none in code.
 
 ## History (summary)
 
+- 2026-12-13: Arabic pages removed at Marina's request, English only (ADR 0123); merged, deploy pending.
 - 2026-12-13: release 75b2caf (ADR 0122, CSP report-only) deployed to staging and production after backup `ih-backup-20261213T112556Z`; no migration; health 200, 0 error log lines, product page 200 with age cookie. Server rebooted 11:58 UTC after the Drive upload finished: store down about 1 min, all containers, timers and WAL shipping back.
 - 2026-12-07: TEREA edition pages rewritten (audit #1); backup retention per set (#219); SEO audit fixes live (ADR 0121, release 96f5e36); GTM live (#216, release 01a0dc8); ghcr.io pull token renewed (read:packages).
 - 2026-11-16: ten TEREA Japan flavours added (84 published).
