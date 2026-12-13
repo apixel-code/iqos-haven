@@ -14,7 +14,7 @@
 
 **NEXT:** no queued task. Ask Marina what comes next. Candidates:
 
-- Security (ADR 0122): server side done 2026-12-07 — HSTS one year on every host, `server_tokens off`, `X11Forwarding no`, `worker.env.bak` removed, staging admin basic auth (`/health` open). CSP report-only live since 2026-12-13 (release 75b2caf). Left: announced reboot for kernel/libc (`/var/run/reboot-required` present 2026-12-13, store down 1–2 min); later enforce CSP once the console shows no violations.
+- Security (ADR 0122): server side done 2026-12-07 — HSTS one year on every host, `server_tokens off`, `X11Forwarding no`, `worker.env.bak` removed, staging admin basic auth (`/health` open). CSP report-only live since 2026-12-13 (release 75b2caf). Kernel/libc reboot done 2026-12-13 (kernel 6.8.0-155). Left: enforce CSP once the console shows no violations.
 - Next two guides: week of 2026-12-14 (10 published).
 - SEO audit items waiting on Marina/client: #2 reviews from delivered orders, #3 real social profiles in Admin → Settings (footer icons and `sameAs` appear only then), #6 FAQ block content per product type, #7 Arabic header/footer/cards + native review of `apps/storefront/lib/ar.ts`, #8 About page details. Also street address and hours.
 - Marina to report back: Rich Results Test on one product page; Search Console "Indexed, though blocked by robots.txt" should reach 0 after recrawl; the "Why pages aren't indexed" table.
@@ -81,7 +81,7 @@ Unfinished: none in code.
 
 ## History (summary)
 
-- 2026-12-13: release 75b2caf (ADR 0122, CSP report-only) deployed to staging and production after backup `ih-backup-20261213T112556Z`; no migration; health 200, 0 error log lines, product page 200 with age cookie.
+- 2026-12-13: release 75b2caf (ADR 0122, CSP report-only) deployed to staging and production after backup `ih-backup-20261213T112556Z`; no migration; health 200, 0 error log lines, product page 200 with age cookie. Server rebooted 11:58 UTC after the Drive upload finished: store down about 1 min, all containers, timers and WAL shipping back.
 - 2026-12-07: TEREA edition pages rewritten (audit #1); backup retention per set (#219); SEO audit fixes live (ADR 0121, release 96f5e36); GTM live (#216, release 01a0dc8); ghcr.io pull token renewed (read:packages).
 - 2026-11-16: ten TEREA Japan flavours added (84 published).
 - 2026-11-13/15: catalogue opened to verified crawlers (ADR 0114–0116), guides, emirate and Arabic pages (ADR 0117–0120), responsive images (#209–#210).
