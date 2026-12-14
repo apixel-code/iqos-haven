@@ -18,7 +18,7 @@ import { JsonLd } from "@/components/json-ld";
 import { ageGate } from "@/lib/age/runtime";
 import { storeJsonLd } from "@/lib/seo-data";
 import { readSeoPolicy } from "@/lib/seo-policy";
-import { pageDescription, SITE } from "@/lib/site";
+import { pageDescription, pageTitle, SITE } from "@/lib/site";
 import { TYPE_PAGES } from "@/lib/store/listing";
 import { storeHome, storeInfo, storeRead } from "@/lib/store/server";
 
@@ -98,8 +98,8 @@ async function categoryTiles(categories: readonly Category[], cards: readonly Ca
 }
 
 export const metadata: Metadata = {
-  title: `IQOS ILUMA devices & TEREA sticks in the UAE · ${SITE.name}`,
-  description: pageDescription("IQOS ILUMA devices and TEREA sticks."),
+  title: pageTitle("Buy IQOS & TEREA in Dubai, UAE"),
+  description: pageDescription("Buy IQOS ILUMA devices and TEREA sticks in Dubai."),
   alternates: { canonical: "/" },
 };
 

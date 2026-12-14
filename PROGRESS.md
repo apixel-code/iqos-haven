@@ -12,7 +12,7 @@
 
 ## Next action
 
-**NEXT:** keyword research: Marina sends Semrush and Search Console exports; map keywords to pages (one keyword, one page). Candidates:
+**NEXT:** keyword plan (ADR 0124): deploy the new `/sticks`, `/devices` and home titles when Marina asks; enter `docs/seo/2026-12-admin-texts.md` in the admin (needs Marina's token or Marina); then write two guides: HEETS in Dubai (not sold here, do not fit ILUMA) and IQOS 3 Duo vs ILUMA. New Search Console export about four weeks after release. Candidates:
 
 - Security (ADR 0122): server side done 2026-12-07 — HSTS one year on every host, `server_tokens off`, `X11Forwarding no`, `worker.env.bak` removed, staging admin basic auth (`/health` open). CSP report-only live since 2026-12-13 (release 75b2caf). Kernel/libc reboot done 2026-12-13 (kernel 6.8.0-155). Left: enforce CSP once the console shows no violations.
 - Next two guides: week of 2026-12-14 (10 published).
@@ -81,6 +81,7 @@ Unfinished: none in code.
 
 ## History (summary)
 
+- 2026-12-14: keyword map from Semrush UAE + Search Console (ADR 0124); `/sticks`, `/devices` and home titles, headings and intro text changed in code.
 - 2026-12-13: Arabic pages removed at Marina's request, English only (ADR 0123, PR #228); release f9ce1ad live on staging and production after backup `ih-backup-20261213T131750Z`; old `/ar` addresses 308 to English, sitemap 128 addresses, 0 error log lines.
 - 2026-12-13: release 75b2caf (ADR 0122, CSP report-only) deployed to staging and production after backup `ih-backup-20261213T112556Z`; no migration; health 200, 0 error log lines, product page 200 with age cookie. Server rebooted 11:58 UTC after the Drive upload finished: store down about 1 min, all containers, timers and WAL shipping back.
 - 2026-12-07: TEREA edition pages rewritten (audit #1); backup retention per set (#219); SEO audit fixes live (ADR 0121, release 96f5e36); GTM live (#216, release 01a0dc8); ghcr.io pull token renewed (read:packages).
