@@ -3,19 +3,19 @@
 ## Current position
 
 - Date: 2026-12-14. Milestone: all gates M0–M11 PASSED. The store is live on iqoshaven.com (client VPS); work is post-launch client requests and handover.
-- Release: production and staging run **5a2a47f** (ADR 0124, keyword titles; deployed 2026-12-14 after backup `ih-backup-20261214T105542Z`). No open PRs.
+- Release: production and staging run **2b46952** (admin Guides page fix on top of ADR 0124; deployed 2026-12-14 after backup `ih-backup-20261214T115107Z`). No open PRs.
 - Catalogue: 84 published products — 26 IQOS device colours (ADR 0112, six model categories) and 58 TEREA flavours in seven edition categories (ADR 0110; Japan 16). Each TEREA page has its own text and SEO title (`TEREA <flavour> <edition> Edition – Buy in Dubai & UAE`); admin SEO report 0 issues. IQOS BONDS not sold; the 200-product target is dropped.
 - Delivery (ADR 0113): AED 20 flat, free from AED 400 after coupon, "Delivered within 1–2 days"; areas in all seven emirates (Dubai 25, one each elsewhere).
-- SEO: policy `catalogue` since 2026-11-14 (ADR 0114); verified Google/Bing crawlers read catalogue pages, visitors still pass the age gate. Sitemap ~128 addresses (products with picture and `lastmod`, categories, brands, 10 guides, delivery pages per emirate; English only, ADR 0123). Search Console verified and sitemap submitted (Marina). Analytics: GTM GTM-M2VQ9GCR, GA4 G-RMJQX899DZ (production storefront only).
+- SEO: policy `catalogue` since 2026-11-14 (ADR 0114); verified Google/Bing crawlers read catalogue pages, visitors still pass the age gate. Sitemap ~130 addresses (products with picture and `lastmod`, categories, brands, 12 guides, delivery pages per emirate; English only, ADR 0123). Search Console verified and sitemap submitted (Marina). Analytics: GTM GTM-M2VQ9GCR, GA4 G-RMJQX899DZ (production storefront only).
 - SEO audit 2026-12-06 (https://claude.ai/artifact/JMwZkyU72kws7cEppkm6mp): #1 (TEREA duplicates), #4, #5, #9, #10, #11 done and live. Off-page kit for Marina: https://claude.ai/artifact/KL72cqzXJ6RjkjGqPoneow.
 - Branch: `main`. Checks: docs/verification.md.
 
 ## Next action
 
-**NEXT:** keyword plan (ADR 0124): enter `docs/seo/2026-12-admin-texts.md` in the admin (needs Marina's token or Marina); and publish the two guide drafts in `docs/seo/guides/` (HEETS in Dubai, IQOS 3 Duo vs ILUMA) together once Marina approves them. New Search Console export about 2027-01-11. Candidates:
+**NEXT:** keyword plan (ADR 0124): enter `docs/seo/2026-12-admin-texts.md` in the admin, when Marina asks (she signs in to the admin in the Browser pane; no token needed). The HEETS and IQOS 3 Duo guides are live. New Search Console export about 2027-01-11. Candidates:
 
 - Security (ADR 0122): server side done 2026-12-07 — HSTS one year on every host, `server_tokens off`, `X11Forwarding no`, `worker.env.bak` removed, staging admin basic auth (`/health` open). CSP report-only live since 2026-12-13 (release 75b2caf). Kernel/libc reboot done 2026-12-13 (kernel 6.8.0-155). Left: enforce CSP once the console shows no violations.
-- Next two guides: week of 2026-12-14 (10 published).
+- Next two guides: week of 2026-12-21 (12 published).
 - SEO audit items waiting on Marina/client: #2 reviews from delivered orders, #3 real social profiles in Admin → Settings (footer icons and `sameAs` appear only then), #6 FAQ block content per product type, #7 dropped (Arabic pages removed, ADR 0123), #8 About page details. Also street address and hours.
 - Marina to report back: Rich Results Test on one product page; Search Console "Indexed, though blocked by robots.txt" should reach 0 after recrawl; the "Why pages aren't indexed" table.
 - Optional (Marina: not now): faster Drive backups — the client's own Google OAuth client for rclone, or one tar per set.
@@ -81,7 +81,7 @@ Unfinished: none in code.
 
 ## History (summary)
 
-- 2026-12-14: admin Guides page fixed: `guides` was missing from the allowed paths in `apps/admin/lib/management.ts`, so the page never loaded (the 10 live guides were entered through the API). Deploy needed before guides can be edited in the admin.
+- 2026-12-14: admin Guides page fixed: `guides` was missing from the allowed paths in `apps/admin/lib/management.ts`, so the page never loaded (the 10 live guides were entered through the API). Live in release 2b46952 (PR #233). Guides `iqos-heets-dubai-uae` and `iqos-3-duo-vs-iluma-uae` published through the admin: 12 guides, sitemap 130 addresses.
 - 2026-12-14: keyword map from Semrush UAE + Search Console (ADR 0124); `/sticks`, `/devices` and home titles, headings and intro text live in release 5a2a47f (PR #230; 13 category links checked live).
 - 2026-12-13: Arabic pages removed at Marina's request, English only (ADR 0123, PR #228); release f9ce1ad live on staging and production after backup `ih-backup-20261213T131750Z`; old `/ar` addresses 308 to English, sitemap 128 addresses, 0 error log lines.
 - 2026-12-13: release 75b2caf (ADR 0122, CSP report-only) deployed to staging and production after backup `ih-backup-20261213T112556Z`; no migration; health 200, 0 error log lines, product page 200 with age cookie. Server rebooted 11:58 UTC after the Drive upload finished: store down about 1 min, all containers, timers and WAL shipping back.
