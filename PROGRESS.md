@@ -12,7 +12,7 @@
 
 ## Next action
 
-**NEXT:** keyword plan (ADR 0124): enter `docs/seo/2026-12-admin-texts.md` in the admin (needs Marina's token or Marina); then write two guides: HEETS in Dubai (not sold here, do not fit ILUMA) and IQOS 3 Duo vs ILUMA. New Search Console export about 2027-01-11. Candidates:
+**NEXT:** keyword plan (ADR 0124): enter `docs/seo/2026-12-admin-texts.md` in the admin (needs Marina's token or Marina); and publish the two guide drafts in `docs/seo/guides/` (HEETS in Dubai, IQOS 3 Duo vs ILUMA) together once Marina approves them. New Search Console export about 2027-01-11. Candidates:
 
 - Security (ADR 0122): server side done 2026-12-07 — HSTS one year on every host, `server_tokens off`, `X11Forwarding no`, `worker.env.bak` removed, staging admin basic auth (`/health` open). CSP report-only live since 2026-12-13 (release 75b2caf). Kernel/libc reboot done 2026-12-13 (kernel 6.8.0-155). Left: enforce CSP once the console shows no violations.
 - Next two guides: week of 2026-12-14 (10 published).
