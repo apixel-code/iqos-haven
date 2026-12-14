@@ -1,6 +1,6 @@
 # SEO texts to enter in the admin (ADR 0124)
 
-Not live until entered in the admin. Slugs stay as they are.
+Entered in the production admin and live since 2026-12-14. Slugs stay as they are.
 
 ## Guide: terea-editions-explained
 

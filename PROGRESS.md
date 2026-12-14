@@ -12,7 +12,7 @@
 
 ## Next action
 
-**NEXT:** keyword plan (ADR 0124): enter `docs/seo/2026-12-admin-texts.md` in the admin, when Marina asks (she signs in to the admin in the Browser pane; no token needed). The HEETS and IQOS 3 Duo guides are live. New Search Console export about 2027-01-11. Candidates:
+**NEXT:** keyword plan (ADR 0124) is fully live; compare with a new Search Console export about 2027-01-11. For admin edits Marina signs in to the admin in the Browser pane (no token needed). Candidates:
 
 - Security (ADR 0122): server side done 2026-12-07 — HSTS one year on every host, `server_tokens off`, `X11Forwarding no`, `worker.env.bak` removed, staging admin basic auth (`/health` open). CSP report-only live since 2026-12-13 (release 75b2caf). Kernel/libc reboot done 2026-12-13 (kernel 6.8.0-155). Left: enforce CSP once the console shows no violations.
 - Next two guides: week of 2026-12-21 (12 published).
@@ -81,6 +81,7 @@ Unfinished: none in code.
 
 ## History (summary)
 
+- 2026-12-14: texts of `docs/seo/2026-12-admin-texts.md` entered in the production admin after backup `ih-backup-20261214T123304Z`: home hero title, guides `terea-editions-explained` and `iqos-iluma-how-to-use-and-charge`, SEO titles of both brands; checked live. Seen, not fixed: admin brand/category cards show `/brand/…` and `/category/…`, the real paths are `/brands/…` and `/categories/…`; the TEREA editions guide calls both Japan (16) and Indonesia (10) the widest range.
 - 2026-12-14: admin Guides page fixed: `guides` was missing from the allowed paths in `apps/admin/lib/management.ts`, so the page never loaded (the 10 live guides were entered through the API). Live in release 2b46952 (PR #233). Guides `iqos-heets-dubai-uae` and `iqos-3-duo-vs-iluma-uae` published through the admin: 12 guides, sitemap 130 addresses.
 - 2026-12-14: keyword map from Semrush UAE + Search Console (ADR 0124); `/sticks`, `/devices` and home titles, headings and intro text live in release 5a2a47f (PR #230; 13 category links checked live).
 - 2026-12-13: Arabic pages removed at Marina's request, English only (ADR 0123, PR #228); release f9ce1ad live on staging and production after backup `ih-backup-20261213T131750Z`; old `/ar` addresses 308 to English, sitemap 128 addresses, 0 error log lines.
