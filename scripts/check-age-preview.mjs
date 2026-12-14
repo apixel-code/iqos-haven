@@ -657,9 +657,21 @@ try {
     (await page("/shop?cursor=bmV4dC1wYWdl")).includes("Orbe Second Page"),
     "second page renders through the cursor",
   );
-  check((await page("/sticks")).includes("TEREA Sticks"), "type page renders");
+  const sticksType = await page("/sticks");
+  check(
+    sticksType.includes("<title>Buy IQOS TEREA Sticks in Dubai &amp; UAE · Iqos Haven</title>") &&
+      sticksType.includes("TEREA sticks in Dubai &amp; the UAE</h1>"),
+    "sticks page names TEREA in Dubai in its title and heading (ADR 0124)",
+  );
   const typeCall = apiCalls.findLast((call) => call.path === "/v1/store/search");
   check(typeCall?.search === "?type=sticks", "type page fixes its filter", typeCall?.search);
+  const devicesType = await page("/devices");
+  check(
+    devicesType.includes(
+      "<title>IQOS ILUMA Devices &amp; Prices in Dubai &amp; UAE · Iqos Haven</title>",
+    ) && devicesType.includes("IQOS ILUMA devices in Dubai &amp; the UAE</h1>"),
+    "devices page names IQOS ILUMA in Dubai in its title and heading (ADR 0124)",
+  );
   await page("/devices?type=sticks");
   check(
     apiCalls.findLast((call) => call.path === "/v1/store/search")?.search === "?type=device",

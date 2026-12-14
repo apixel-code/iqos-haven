@@ -14,7 +14,7 @@ export const TYPE_PAGES = {
   sticks: {
     path: "/sticks",
     title: "TEREA Sticks",
-    lead: "TEREA sticks for IQOS ILUMA, by version and flavour.",
+    lead: "TEREA sticks for IQOS ILUMA, by country edition and flavour.",
     filterLabel: "TEREA sticks",
   },
   // Vape types stay readable for products stored before ADR 0101; they have no page of their own.
