@@ -81,6 +81,7 @@ Unfinished: none in code.
 
 ## History (summary)
 
+- 2026-12-14: admin Guides page fixed: `guides` was missing from the allowed paths in `apps/admin/lib/management.ts`, so the page never loaded (the 10 live guides were entered through the API). Deploy needed before guides can be edited in the admin.
 - 2026-12-14: keyword map from Semrush UAE + Search Console (ADR 0124); `/sticks`, `/devices` and home titles, headings and intro text live in release 5a2a47f (PR #230; 13 category links checked live).
 - 2026-12-13: Arabic pages removed at Marina's request, English only (ADR 0123, PR #228); release f9ce1ad live on staging and production after backup `ih-backup-20261213T131750Z`; old `/ar` addresses 308 to English, sitemap 128 addresses, 0 error log lines.
 - 2026-12-13: release 75b2caf (ADR 0122, CSP report-only) deployed to staging and production after backup `ih-backup-20261213T112556Z`; no migration; health 200, 0 error log lines, product page 200 with age cookie. Server rebooted 11:58 UTC after the Drive upload finished: store down about 1 min, all containers, timers and WAL shipping back.

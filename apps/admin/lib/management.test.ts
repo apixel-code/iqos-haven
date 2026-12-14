@@ -78,6 +78,16 @@ describe("admin management boundary", () => {
       await expect(managementRequest(path, emptyResponse)).rejects.toThrow();
     expect(fetcher).not.toHaveBeenCalled();
   });
+  it("reaches the guides list and one guide (ADR 0117)", async () => {
+    const fetched = vi.fn().mockImplementation(async () => new Response(null, { status: 204 }));
+    vi.stubGlobal("fetch", fetched);
+    await managementRequest("/guides", emptyResponse);
+    await managementRequest("/guides/01a1", emptyResponse, "PATCH", { version: 1 });
+    expect(fetched.mock.calls.map(([url]) => url)).toEqual([
+      "/api/v1/admin/guides",
+      "/api/v1/admin/guides/01a1",
+    ]);
+  });
   it("propagates cancellation and installs a request deadline", async () => {
     const abort = new AbortController();
     const fetcher = vi.fn().mockResolvedValue(new Response(null, { status: 204 }));
