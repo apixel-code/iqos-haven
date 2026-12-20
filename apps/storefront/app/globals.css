@@ -6,6 +6,13 @@
 html {
   -webkit-text-size-adjust: 100%;
 }
+/* Poppins from next/font (app/fonts/poppins.ts) with its size-matched fallback. `html:root`
+   outranks the tokens' `:root`, which names the plain "Poppins" family. */
+html:root {
+  --font:
+    var(--font-poppins), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial,
+    sans-serif;
+}
 body {
   @apply bg-bg text-ink font-sans antialiased;
 }
