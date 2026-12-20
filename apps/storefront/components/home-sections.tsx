@@ -105,7 +105,12 @@ export function HomeCategories({
             <span className="ctile-img" aria-hidden="true">
               {tile.image && (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={tile.image.urls.medium} alt="" loading="lazy" decoding="async" />
+                <img
+                  src={tile.image.urls.medium}
+                  alt={tile.title}
+                  loading="lazy"
+                  decoding="async"
+                />
               )}
             </span>
             <span className="ctile-copy">

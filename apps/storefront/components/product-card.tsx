@@ -44,7 +44,9 @@ export function ProductCard({
             src={product.image.urls.medium}
             srcSet={srcSetOf(product.image)}
             sizes="(max-width: 719px) 50vw, (max-width: 1039px) 33vw, 25vw"
-            alt=""
+            // The link is hidden from screen readers (the name link below names the product), so
+            // the name here reaches image search without being read twice.
+            alt={product.name}
             width={product.image.width}
             height={product.image.height}
             loading={priority === "lazy" ? "lazy" : "eager"}

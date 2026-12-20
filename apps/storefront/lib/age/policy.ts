@@ -20,6 +20,7 @@ const DECISION_PATHS: readonly string[] = ["/api/age/accept", "/api/age/reject"]
  * preview image and the store icons. Kept in step with `POLICY_PAGES` in `lib/site.ts` by a unit test.
  */
 const PUBLIC_INFO_PATHS: readonly string[] = [
+  "/about",
   "/responsible-use",
   "/terms",
   "/privacy",

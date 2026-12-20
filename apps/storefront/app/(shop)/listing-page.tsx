@@ -1,9 +1,13 @@
 import type { ReactNode } from "react";
+import { JsonLd } from "@/components/json-ld";
 import { Breadcrumbs, EmptyState, PageHead, type Crumb } from "@/components/listing";
 import { PendingLink } from "@/components/pending";
 import { ProductGrid } from "@/components/product-card";
 import { ShopLayout } from "@/components/shop-layout";
 import { TrackSearch } from "@/components/track-search";
+import { ageGate } from "@/lib/age/runtime";
+import { breadcrumbJsonLd, itemListJsonLd } from "@/lib/seo-data";
+import { readSeoPolicy } from "@/lib/seo-policy";
 import { SITE } from "@/lib/site";
 import type { ProductType } from "@/lib/store/listing";
 import {
@@ -78,6 +82,11 @@ export async function ListingPage({
     storeInfo(),
   ]);
   const filters = activeFilterCount(own);
+  // Structured data on the page itself only (no search, filter, sort or later page), and only
+  // while the Owner offers the catalogue to search engines (ADR 0114).
+  const plain = !search && filters === 0 && !own.sort && !state.cursor;
+  const offered = plain && (await readSeoPolicy()).indexing === "catalogue";
+  const origin = offered ? ageGate().runtime.origins[0]! : "";
   const term = search ? result.query : "";
   const sorts = (Object.keys(SEARCH_SORT_LABELS) as Array<keyof typeof SEARCH_SORT_LABELS>).filter(
     (sort) => sort !== "relevance" || term !== "",
@@ -93,6 +102,8 @@ export async function ListingPage({
     <>
       {/* Counted once per search: the first page only, not when paging through results. */}
       {term && !state.cursor && <TrackSearch term={term} total={result.total} />}
+      {offered && <JsonLd data={breadcrumbJsonLd(trail, origin)} />}
+      {offered && result.items.length > 0 && <JsonLd data={itemListJsonLd(result.items, origin)} />}
       <Breadcrumbs trail={trail} />
       {heading && typeof heading === "object" && "title" in heading ? (
         <PageHead {...heading} />

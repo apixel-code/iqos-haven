@@ -46,6 +46,7 @@ export const pageDescription = (subject: string) =>
  * (2026-11-02); not legal advice, and open to the client's legal adviser (BI-04).
  */
 export const POLICY_PAGES = [
+  { path: "/about", title: "About us" },
   { path: "/responsible-use", title: "Responsible use" },
   { path: "/terms", title: "Terms & conditions" },
   { path: "/privacy", title: "Privacy policy" },
