@@ -746,10 +746,12 @@ describe("POST /v1/store/orders through the real API (PostgreSQL, Ed25519 ticket
 
   // --- Checkout correctness gate (roadmap step 82): the remaining cases, over HTTP. ---
   it("tracks an order by its number alone, without who ordered or the address (ADR 0104)", async () => {
-    const placed = storeOrderResponseSchema.parse(
-      await (await post(await order({ lines: [{ variantId: item.id, quantity: 2 }] }))).json(),
-    );
+    const sent = await order({ lines: [{ variantId: item.id, quantity: 2 }] });
+    const placed = storeOrderResponseSchema.parse(await (await post(sent)).json());
     expect(placed.orderNumber).toMatch(/^IH-[1-9]\d{11}$/);
+    // This order's own phone in every form it could be stored or shown in. A bare "050" also
+    // matched times and ids that happen to hold those digits, which made the test flaky.
+    const local = sent.contact.phone.replace(/\D/g, "");
     const digits = placed.orderNumber.slice(3);
     for (const typed of [
       placed.orderNumber,
@@ -779,12 +781,15 @@ describe("POST /v1/store/orders through the real API (PostgreSQL, Ed25519 ticket
       for (const secret of [
         "Synthetic Buyer",
         "synthetic@example.com",
-        "050",
+        sent.contact.phone,
+        local,
+        local.slice(1),
         "+971",
         "Tower",
-        "1204",
+        '"1204"',
       ])
         expect(rest, secret).not.toContain(secret);
+      expect(rest).not.toMatch(/"(phone|email|unit|building|street)"/);
       expect(text).not.toMatch(/[0-9a-f]{8}-[0-9a-f]{4}-/);
     }
     // A status change shows up, in order.
