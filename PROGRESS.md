@@ -2,8 +2,8 @@
 
 ## Current position
 
-- Date: 2026-12-14. Milestone: all gates M0–M11 PASSED. The store is live on iqoshaven.com (client VPS); work is post-launch client requests and handover.
-- Release: production and staging run **2b46952** (admin Guides page fix on top of ADR 0124; deployed 2026-12-14 after backup `ih-backup-20261214T115107Z`). No open PRs.
+- Date: 2026-12-20. Milestone: all gates M0–M11 PASSED. The store is live on iqoshaven.com (client VPS); work is post-launch client requests and handover.
+- Release: production and staging run **b3bb5ff** (SEO checklist fixes: card alt text, listing BreadcrumbList/ItemList, public `/about`; deployed 2026-12-20 after backup `ih-backup-20261220T100237Z`). No open PRs.
 - Catalogue: 84 published products — 26 IQOS device colours (ADR 0112, six model categories) and 58 TEREA flavours in seven edition categories (ADR 0110; Japan 16). Each TEREA page has its own text and SEO title (`TEREA <flavour> <edition> Edition – Buy in Dubai & UAE`); admin SEO report 0 issues. IQOS BONDS not sold; the 200-product target is dropped.
 - Delivery (ADR 0113): AED 20 flat, free from AED 400 after coupon, "Delivered within 1–2 days"; areas in all seven emirates (Dubai 25, one each elsewhere).
 - SEO: policy `catalogue` since 2026-11-14 (ADR 0114); verified Google/Bing crawlers read catalogue pages, visitors still pass the age gate. Sitemap ~130 addresses (products with picture and `lastmod`, categories, brands, 12 guides, delivery pages per emirate; English only, ADR 0123). Search Console verified and sitemap submitted (Marina). Analytics: GTM GTM-M2VQ9GCR, GA4 G-RMJQX899DZ (production storefront only).
@@ -81,6 +81,7 @@ Unfinished: none in code.
 
 ## History (summary)
 
+- 2026-12-20: Marina's SEO process checklist (Google Doc "The Process of SEO Work", 8 steps) compared with the site. Done and live (PR #237, #238): product card and category tile pictures named in `alt`; listing pages carry BreadcrumbList + ItemList on their plain view under `catalogue`; public `/about` page (store facts only, listed with the policy pages, in footers and sitemap). Not done by design: AI crawlers (GPTBot etc.) still meet the age gate (ADR 0114); Bing and Google read the catalogue. Waiting on Marina: Search Console baseline (indexed pages, 3-month clicks/impressions), Semrush Site Audit score, PageSpeed check (API quota was used up), About details (address, hours, story). Flaky CI test seen: `store-orders.int.test.ts` "tracks an order by its number alone" fails when a timestamp or ID contains `050`.
 - 2026-12-14: texts of `docs/seo/2026-12-admin-texts.md` entered in the production admin after backup `ih-backup-20261214T123304Z`: home hero title, guides `terea-editions-explained` and `iqos-iluma-how-to-use-and-charge`, SEO titles of both brands; checked live. The TEREA editions guide no longer calls Indonesia (10) the widest choice; that is Japan (16). Seen, not fixed: admin brand/category cards show `/brand/…` and `/category/…`, the real paths are `/brands/…` and `/categories/…`.
 - 2026-12-14: admin Guides page fixed: `guides` was missing from the allowed paths in `apps/admin/lib/management.ts`, so the page never loaded (the 10 live guides were entered through the API). Live in release 2b46952 (PR #233). Guides `iqos-heets-dubai-uae` and `iqos-3-duo-vs-iluma-uae` published through the admin: 12 guides, sitemap 130 addresses.
 - 2026-12-14: keyword map from Semrush UAE + Search Console (ADR 0124); `/sticks`, `/devices` and home titles, headings and intro text live in release 5a2a47f (PR #230; 13 category links checked live).
