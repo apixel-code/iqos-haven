@@ -1216,7 +1216,7 @@ try {
     const robots = await get("/robots.txt");
     const sitemap = await get("/sitemap.xml");
     const pages = {};
-    for (const path of ["/responsible-use", "/terms", "/privacy"]) {
+    for (const path of ["/about", "/responsible-use", "/terms", "/privacy"]) {
       const response = await get(path, { "user-agent": AGENTS.facebook });
       const html = await response.text();
       check(response.status === 200, `${label} ${path}: public`, String(response.status));
@@ -1242,7 +1242,7 @@ try {
     const listed = [...sitemapText.matchAll(/<loc>([^<]*)<\/loc>/g)].map((match) => match[1]);
     check(
       listed.every((loc) =>
-        ["/responsible-use", "/terms", "/privacy"].some((path) => loc === ORIGIN + path),
+        ["/about", "/responsible-use", "/terms", "/privacy"].some((path) => loc === ORIGIN + path),
       ),
       `${label} sitemap.xml: never a catalogue URL`,
       listed.join(" "),
@@ -1270,7 +1270,7 @@ try {
   seoPolicy = { indexing: "public_pages" };
   const open = await crawlerView("public pages");
   check(/^Disallow: \/$/m.test(open.robots), "public pages: everything else stays disallowed");
-  for (const path of ["/responsible-use", "/terms", "/privacy"]) {
+  for (const path of ["/about", "/responsible-use", "/terms", "/privacy"]) {
     check(open.robots.includes(`Allow: ${path}`), `public pages: robots allows ${path}`);
     check(
       open.sitemap.includes(`<loc>${ORIGIN}${path}</loc>`),
@@ -1284,8 +1284,8 @@ try {
     "public pages: robots names the sitemap",
   );
   check(
-    (open.sitemap.match(/<loc>/g) ?? []).length === 3,
-    "public pages: sitemap has the 3 pages only",
+    (open.sitemap.match(/<loc>/g) ?? []).length === 4,
+    "public pages: sitemap has the 4 pages only",
   );
   // Another spelling of a policy page is never the indexable page.
   for (const path of ["/Terms", "/PRIVACY"]) {

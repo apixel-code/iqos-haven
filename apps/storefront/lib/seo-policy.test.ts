@@ -36,7 +36,7 @@ describe("indexing policy on the storefront (step 113)", () => {
   });
 
   it("offers only the policy pages under public pages, never a catalogue page", () => {
-    expect(INDEXABLE_PATHS).toEqual(["/responsible-use", "/terms", "/privacy"]);
+    expect(INDEXABLE_PATHS).toEqual(["/about", "/responsible-use", "/terms", "/privacy"]);
     const open = { indexing: "public_pages" } as const;
     expect(pageIsIndexable(open, "/terms")).toBe(true);
     for (const path of ["/", "/shop", "/p/anything", "/brands/x", "/age-check"])

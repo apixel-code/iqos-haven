@@ -158,6 +158,27 @@ export function breadcrumbJsonLd(
 }
 
 /**
+ * schema.org ItemList for a product listing page (SEO checklist 2026-12-20): the products it
+ * shows, in order, each by its own page. Names and links only; prices stay on product pages.
+ */
+export function itemListJsonLd(
+  products: ReadonlyArray<{ slug: string; name: string }>,
+  origin: string,
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    numberOfItems: products.length,
+    itemListElement: products.map((product, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: product.name,
+      url: new URL(`/p/${product.slug}`, origin).toString(),
+    })),
+  };
+}
+
+/**
  * The Owner's social links that point at a real profile. A bare platform address
  * ("https://www.instagram.com/") is a placeholder, not the store's page: the footer hides it and
  * the structured data leaves it out (SEO audit 2026-12-06).

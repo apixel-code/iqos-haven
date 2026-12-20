@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   breadcrumbJsonLd,
   deliveryDays,
+  itemListJsonLd,
   jsonLdText,
   metaDescription,
   productJsonLd,
@@ -80,6 +81,24 @@ describe("search engine data (ADR 0114)", () => {
     expect(trail.itemListElement[0]).toMatchObject({ position: 1, item: "https://shop.test/" });
     expect(trail.itemListElement[1]).not.toHaveProperty("item");
     expect(jsonLdText(trail)).not.toContain("</script>");
+  });
+
+  it("lists a page's products in order, by their own pages", () => {
+    const list = itemListJsonLd(
+      [
+        { slug: "terea-amber", name: "TEREA Amber" },
+        { slug: "terea-silver", name: "TEREA Silver" },
+      ],
+      "https://shop.test",
+    );
+    expect(list).toMatchObject({ "@type": "ItemList", numberOfItems: 2 });
+    expect(list.itemListElement[1]).toEqual({
+      "@type": "ListItem",
+      position: 2,
+      name: "TEREA Silver",
+      url: "https://shop.test/p/terea-silver",
+    });
+    expect(JSON.stringify(list)).not.toMatch(/price|AED/i);
   });
 });
 
