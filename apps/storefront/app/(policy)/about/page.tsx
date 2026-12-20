@@ -17,6 +17,7 @@ export const metadata: Metadata = {
  */
 export default async function AboutPage() {
   const { legalName, tradeLicence } = await readBusiness();
+  // A legal name equal to the store name is not repeated ("Iqos Haven is operated by Iqos Haven").
   return (
     <PolicyPage title={`About ${SITE.name}`}>
       <p>
@@ -27,15 +28,9 @@ export default async function AboutPage() {
 
       <PolicySection id="who" title="Who we are">
         <p>
-          {legalName || tradeLicence ? (
-            <>
-              {SITE.name} is operated by {legalName ?? SITE.name}
-              {tradeLicence && <>, UAE trade licence no. {tradeLicence}</>}, based in Dubai, United
-              Arab Emirates.
-            </>
-          ) : (
-            <>{SITE.name} is based in Dubai, United Arab Emirates.</>
-          )}
+          {SITE.name} is based in Dubai, United Arab Emirates
+          {legalName && legalName !== SITE.name && <>, and is operated by {legalName}</>}
+          {tradeLicence && <>. Our UAE trade licence number is {tradeLicence}</>}.
         </p>
       </PolicySection>
 
