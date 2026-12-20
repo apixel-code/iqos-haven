@@ -1,8 +1,3 @@
-import "@fontsource/poppins/300.css";
-import "@fontsource/poppins/400.css";
-import "@fontsource/poppins/500.css";
-import "@fontsource/poppins/600.css";
-import "@fontsource/poppins/700.css";
 import "@fontsource/jetbrains-mono/400.css";
 import "@fontsource/jetbrains-mono/500.css";
 import "./globals.css";
@@ -10,6 +5,7 @@ import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
 import type { ReactNode } from "react";
 import { LegacyCleanup } from "@/components/legacy-cleanup";
+import { poppins } from "./fonts/poppins";
 import { ageGate } from "@/lib/age/runtime";
 import { analyticsEnabled, GTM_ID, gtmNoscriptSrc, gtmSnippet } from "@/lib/analytics";
 import { INDEXABLE_HEADER } from "@/lib/seo-policy";
@@ -67,7 +63,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   // Google Tag Manager on the production storefront only (lib/analytics.ts).
   const gtm = analyticsEnabled(ageGate().runtime.origins[0]);
   return (
-    <html lang="en">
+    <html lang="en" className={poppins.variable}>
       <head>
         {gtm && <script dangerouslySetInnerHTML={{ __html: gtmSnippet(GTM_ID) }} />}
         <script dangerouslySetInnerHTML={{ __html: RELOAD_STARTS_AT_TOP }} />
