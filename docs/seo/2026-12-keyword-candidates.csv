@@ -1,11 +1,9 @@
 batch,keyword,page,page type
 1,terea japan,/categories/terea-japan,category
 1,terea japan dubai,/categories/terea-japan,category
-1,terea japan uae,/categories/terea-japan,category
 1,terea japan price,/categories/terea-japan,category
 1,terea japanese,/categories/terea-japan,category
 1,japanese terea,/categories/terea-japan,category
-1,terea japan menthol,/categories/terea-japan,category
 1,iqos iluma i prime,/categories/iqos-iluma-i-prime,category
 1,iqos iluma i prime dubai,/categories/iqos-iluma-i-prime,category
 1,iqos iluma i prime uae,/categories/iqos-iluma-i-prime,category
@@ -36,60 +34,45 @@ batch,keyword,page,page type
 1,iqos iluma one price,/categories/iqos-iluma-one,category
 1,iqos iluma one price in uae,/categories/iqos-iluma-one,category
 1,buy iqos iluma one,/categories/iqos-iluma-one,category
-1,iqos iluma dubai,/categories/iqos-iluma,category
-1,iqos iluma uae,/categories/iqos-iluma,category
-1,iqos iluma price in uae,/categories/iqos-iluma,category
 1,iqos iluma standard,/categories/iqos-iluma,category
-1,buy iqos iluma,/categories/iqos-iluma,category
-1,iqos iluma kit,/categories/iqos-iluma,category
-1,terea uae,/categories/terea-uae,category
-1,terea uae dubai,/categories/terea-uae,category
-1,terea uae uae,/categories/terea-uae,category
-1,terea uae price,/categories/terea-uae,category
+1,iqos iluma standard price,/categories/iqos-iluma,category
+1,iqos iluma standard dubai,/categories/iqos-iluma,category
 1,terea uae edition,/categories/terea-uae,category
+1,terea uae edition price,/categories/terea-uae,category
 1,terea made in uae,/categories/terea-uae,category
 1,terea swiss,/categories/terea-swiss,category
 1,terea swiss dubai,/categories/terea-swiss,category
-1,terea swiss uae,/categories/terea-swiss,category
 1,terea swiss price,/categories/terea-swiss,category
 1,terea switzerland,/categories/terea-swiss,category
 1,swiss terea,/categories/terea-swiss,category
 1,terea kazakhstan,/categories/terea-kazakhstan,category
 1,terea kazakhstan dubai,/categories/terea-kazakhstan,category
-1,terea kazakhstan uae,/categories/terea-kazakhstan,category
 1,terea kazakhstan price,/categories/terea-kazakhstan,category
 1,terea kz,/categories/terea-kazakhstan,category
 1,terea kazakhstan edition,/categories/terea-kazakhstan,category
 1,terea indonesia,/categories/terea-indonesia,category
 1,terea indonesia dubai,/categories/terea-indonesia,category
-1,terea indonesia uae,/categories/terea-indonesia,category
 1,terea indonesia price,/categories/terea-indonesia,category
 1,terea indonesian,/categories/terea-indonesia,category
-1,indonesian terea,/categories/terea-indonesia,category
 1,terea uzbekistan,/categories/terea-uzbekistan,category
 1,terea uzbekistan dubai,/categories/terea-uzbekistan,category
-1,terea uzbekistan uae,/categories/terea-uzbekistan,category
 1,terea uzbekistan price,/categories/terea-uzbekistan,category
 1,terea uzbekistan edition,/categories/terea-uzbekistan,category
 1,terea kyrgyzstan,/categories/terea-kyrgyzstan,category
 1,terea kyrgyzstan dubai,/categories/terea-kyrgyzstan,category
-1,terea kyrgyzstan uae,/categories/terea-kyrgyzstan,category
 1,terea kyrgyzstan price,/categories/terea-kyrgyzstan,category
 1,terea kyrgyzstan edition,/categories/terea-kyrgyzstan,category
 1,what is terea,/brands/terea,brand
-1,terea sticks,/brands/terea,brand
 1,terea heated tobacco,/brands/terea,brand
-1,terea tobacco sticks,/brands/terea,brand
 1,what is iqos,/brands/iqos,brand
 1,iqos heated tobacco,/brands/iqos,brand
-1,iqos device,/brands/iqos,brand
-1,iqos uae,/brands/iqos,brand
-1,iqos iluma price,/devices or /sticks,listing
-1,iqos iluma price in dubai,/devices or /sticks,listing
-1,iqos iluma devices,/devices or /sticks,listing
-1,terea sticks dubai,/devices or /sticks,listing
-1,terea price in uae,/devices or /sticks,listing
-1,terea carton price,/devices or /sticks,listing
+1,iqos iluma price,/devices,listing
+1,iqos iluma price in dubai,/devices,listing
+1,iqos iluma price in uae,/devices,listing
+1,terea price in uae,/sticks,listing
+1,terea carton price,/sticks,listing
+1,terea sticks dubai,/sticks,listing
+1,iqos uae,/,home
 2,iqos iluma one azure blue,/p/iqos-iluma-one-azure-blue,product
 2,iqos iluma one blue,/p/iqos-iluma-one-azure-blue,product
 2,iqos iluma one moss green,/p/iqos-iluma-one-moss-green,product
@@ -137,185 +120,106 @@ batch,keyword,page,page type
 2,iqos iluma gold,/p/iqos-iluma-gold,product
 2,iqos iluma green,/p/iqos-iluma-green,product
 2,iqos iluma pink,/p/iqos-iluma-pink,product
-3,terea amber,/p/terea-amber-kazakhstan | /p/terea-amber-kyrgyzstan | /p/terea-amber-swiss | /p/terea-amber-uzbekistan,shared by 4 editions
-3,terea amber dubai,/p/terea-amber-kazakhstan | /p/terea-amber-kyrgyzstan | /p/terea-amber-swiss | /p/terea-amber-uzbekistan,shared by 4 editions
-3,terea amber uae,/p/terea-amber-kazakhstan | /p/terea-amber-kyrgyzstan | /p/terea-amber-swiss | /p/terea-amber-uzbekistan,shared by 4 editions
-3,terea amber price,/p/terea-amber-kazakhstan | /p/terea-amber-kyrgyzstan | /p/terea-amber-swiss | /p/terea-amber-uzbekistan,shared by 4 editions
-3,terea apricity,/p/terea-apricity-indonesia,product
-3,terea apricity dubai,/p/terea-apricity-indonesia,product
-3,terea apricity uae,/p/terea-apricity-indonesia,product
-3,terea apricity price,/p/terea-apricity-indonesia,product
-3,terea black green,/p/terea-black-green-indonesia,product
-3,terea black green dubai,/p/terea-black-green-indonesia,product
-3,terea black green uae,/p/terea-black-green-indonesia,product
-3,terea black green price,/p/terea-black-green-indonesia,product
-3,terea black menthol,/p/terea-black-menthol-japan,product
-3,terea black menthol dubai,/p/terea-black-menthol-japan,product
-3,terea black menthol uae,/p/terea-black-menthol-japan,product
-3,terea black menthol price,/p/terea-black-menthol-japan,product
-3,terea black purple menthol,/p/terea-black-purple-menthol-japan,product
-3,terea black purple menthol dubai,/p/terea-black-purple-menthol-japan,product
-3,terea black purple menthol uae,/p/terea-black-purple-menthol-japan,product
-3,terea black purple menthol price,/p/terea-black-purple-menthol-japan,product
-3,terea blue,/p/terea-blue-indonesia,product
-3,terea blue dubai,/p/terea-blue-indonesia,product
-3,terea blue uae,/p/terea-blue-indonesia,product
-3,terea blue price,/p/terea-blue-indonesia,product
-3,terea bright menthol,/p/terea-bright-menthol-japan,product
-3,terea bright menthol dubai,/p/terea-bright-menthol-japan,product
-3,terea bright menthol uae,/p/terea-bright-menthol-japan,product
-3,terea bright menthol price,/p/terea-bright-menthol-japan,product
-3,terea bronze,/p/terea-bronze-indonesia | /p/terea-bronze-kazakhstan | /p/terea-bronze-swiss,shared by 3 editions
-3,terea bronze dubai,/p/terea-bronze-indonesia | /p/terea-bronze-kazakhstan | /p/terea-bronze-swiss,shared by 3 editions
-3,terea bronze uae,/p/terea-bronze-indonesia | /p/terea-bronze-kazakhstan | /p/terea-bronze-swiss,shared by 3 editions
-3,terea bronze price,/p/terea-bronze-indonesia | /p/terea-bronze-kazakhstan | /p/terea-bronze-swiss,shared by 3 editions
-3,terea fusion menthol,/p/terea-fusion-menthol-japan,product
-3,terea fusion menthol dubai,/p/terea-fusion-menthol-japan,product
-3,terea fusion menthol uae,/p/terea-fusion-menthol-japan,product
-3,terea fusion menthol price,/p/terea-fusion-menthol-japan,product
-3,terea green zing,/p/terea-green-zing-kazakhstan | /p/terea-green-zing-uzbekistan,shared by 2 editions
-3,terea green zing dubai,/p/terea-green-zing-kazakhstan | /p/terea-green-zing-uzbekistan,shared by 2 editions
-3,terea green zing uae,/p/terea-green-zing-kazakhstan | /p/terea-green-zing-uzbekistan,shared by 2 editions
-3,terea green zing price,/p/terea-green-zing-kazakhstan | /p/terea-green-zing-uzbekistan,shared by 2 editions
-3,terea green,/p/terea-green-indonesia,product
-3,terea green dubai,/p/terea-green-indonesia,product
-3,terea green uae,/p/terea-green-indonesia,product
-3,terea green price,/p/terea-green-indonesia,product
-3,terea menthol,/p/terea-menthol-japan,product
-3,terea menthol dubai,/p/terea-menthol-japan,product
-3,terea menthol uae,/p/terea-menthol-japan,product
-3,terea menthol price,/p/terea-menthol-japan,product
-3,terea mint,/p/terea-mint-japan,product
-3,terea mint dubai,/p/terea-mint-japan,product
-3,terea mint uae,/p/terea-mint-japan,product
-3,terea mint price,/p/terea-mint-japan,product
-3,terea oasis pearl,/p/terea-oasis-pearl-indonesia | /p/terea-oasis-pearl-japan,shared by 2 editions
-3,terea oasis pearl dubai,/p/terea-oasis-pearl-indonesia | /p/terea-oasis-pearl-japan,shared by 2 editions
-3,terea oasis pearl uae,/p/terea-oasis-pearl-indonesia | /p/terea-oasis-pearl-japan,shared by 2 editions
-3,terea oasis pearl price,/p/terea-oasis-pearl-indonesia | /p/terea-oasis-pearl-japan,shared by 2 editions
-3,terea provence pearl,/p/terea-provence-pearl-kazakhstan | /p/terea-provence-pearl-kyrgyzstan | /p/terea-provence-pearl-uzbekistan,shared by 3 editions
-3,terea provence pearl dubai,/p/terea-provence-pearl-kazakhstan | /p/terea-provence-pearl-kyrgyzstan | /p/terea-provence-pearl-uzbekistan,shared by 3 editions
-3,terea provence pearl uae,/p/terea-provence-pearl-kazakhstan | /p/terea-provence-pearl-kyrgyzstan | /p/terea-provence-pearl-uzbekistan,shared by 3 editions
-3,terea provence pearl price,/p/terea-provence-pearl-kazakhstan | /p/terea-provence-pearl-kyrgyzstan | /p/terea-provence-pearl-uzbekistan,shared by 3 editions
-3,terea purple menthol,/p/terea-purple-menthol-kazakhstan,product
-3,terea purple menthol dubai,/p/terea-purple-menthol-kazakhstan,product
-3,terea purple menthol uae,/p/terea-purple-menthol-kazakhstan,product
-3,terea purple menthol price,/p/terea-purple-menthol-kazakhstan,product
-3,terea purple wave,/p/terea-purple-wave-indonesia | /p/terea-purple-wave-kyrgyzstan | /p/terea-purple-wave-uae | /p/terea-purple-wave-uzbekistan,shared by 4 editions
-3,terea purple wave dubai,/p/terea-purple-wave-indonesia | /p/terea-purple-wave-kyrgyzstan | /p/terea-purple-wave-uae | /p/terea-purple-wave-uzbekistan,shared by 4 editions
-3,terea purple wave uae,/p/terea-purple-wave-indonesia | /p/terea-purple-wave-kyrgyzstan | /p/terea-purple-wave-uae | /p/terea-purple-wave-uzbekistan,shared by 4 editions
-3,terea purple wave price,/p/terea-purple-wave-indonesia | /p/terea-purple-wave-kyrgyzstan | /p/terea-purple-wave-uae | /p/terea-purple-wave-uzbekistan,shared by 4 editions
-3,terea regular,/p/terea-regular-japan,product
-3,terea regular dubai,/p/terea-regular-japan,product
-3,terea regular uae,/p/terea-regular-japan,product
-3,terea regular price,/p/terea-regular-japan,product
-3,terea rich regular,/p/terea-rich-regular-japan,product
-3,terea rich regular dubai,/p/terea-rich-regular-japan,product
-3,terea rich regular uae,/p/terea-rich-regular-japan,product
+2,terea amber kazakhstan,/p/terea-amber-kazakhstan,product
+2,terea amber kyrgyzstan,/p/terea-amber-kyrgyzstan,product
+2,terea amber swiss,/p/terea-amber-swiss,product
+2,terea amber uzbekistan,/p/terea-amber-uzbekistan,product
+2,terea apricity,/p/terea-apricity-indonesia,product
+2,terea apricity dubai,/p/terea-apricity-indonesia,product
+2,terea apricity price,/p/terea-apricity-indonesia,product
+2,terea apricity indonesia,/p/terea-apricity-indonesia,product
+2,terea black green,/p/terea-black-green-indonesia,product
+2,terea black green dubai,/p/terea-black-green-indonesia,product
+2,terea black green price,/p/terea-black-green-indonesia,product
+2,terea black green indonesia,/p/terea-black-green-indonesia,product
+2,terea black menthol japan,/p/terea-black-menthol-japan,product
+2,terea black purple menthol,/p/terea-black-purple-menthol-japan,product
+2,terea black purple menthol dubai,/p/terea-black-purple-menthol-japan,product
+2,terea black purple menthol price,/p/terea-black-purple-menthol-japan,product
+2,terea black purple menthol japan,/p/terea-black-purple-menthol-japan,product
+2,terea blue,/p/terea-blue-indonesia,product
+2,terea blue dubai,/p/terea-blue-indonesia,product
+2,terea blue price,/p/terea-blue-indonesia,product
+2,terea blue indonesia,/p/terea-blue-indonesia,product
+2,terea bright menthol,/p/terea-bright-menthol-japan,product
+2,terea bright menthol dubai,/p/terea-bright-menthol-japan,product
+2,terea bright menthol price,/p/terea-bright-menthol-japan,product
+2,terea bright menthol japan,/p/terea-bright-menthol-japan,product
+2,terea bronze indonesia,/p/terea-bronze-indonesia,product
+2,terea bronze kazakhstan,/p/terea-bronze-kazakhstan,product
+2,terea bronze swiss,/p/terea-bronze-swiss,product
+2,terea fusion menthol,/p/terea-fusion-menthol-japan,product
+2,terea fusion menthol dubai,/p/terea-fusion-menthol-japan,product
+2,terea fusion menthol price,/p/terea-fusion-menthol-japan,product
+2,terea fusion menthol japan,/p/terea-fusion-menthol-japan,product
+2,terea green zing kazakhstan,/p/terea-green-zing-kazakhstan,product
+2,terea green zing uzbekistan,/p/terea-green-zing-uzbekistan,product
+2,terea green indonesia,/p/terea-green-indonesia,product
+2,terea menthol japan,/p/terea-menthol-japan,product
+2,terea mint,/p/terea-mint-japan,product
+2,terea mint dubai,/p/terea-mint-japan,product
+2,terea mint price,/p/terea-mint-japan,product
+2,terea mint japan,/p/terea-mint-japan,product
+2,terea oasis pearl indonesia,/p/terea-oasis-pearl-indonesia,product
+2,terea oasis pearl japan,/p/terea-oasis-pearl-japan,product
+2,terea provence pearl kazakhstan,/p/terea-provence-pearl-kazakhstan,product
+2,terea provence pearl kyrgyzstan,/p/terea-provence-pearl-kyrgyzstan,product
+2,terea provence pearl uzbekistan,/p/terea-provence-pearl-uzbekistan,product
+2,terea purple menthol kazakhstan,/p/terea-purple-menthol-kazakhstan,product
+2,terea purple wave indonesia,/p/terea-purple-wave-indonesia,product
+2,terea purple wave kyrgyzstan,/p/terea-purple-wave-kyrgyzstan,product
+2,terea purple wave uae edition,/p/terea-purple-wave-uae,product
+2,terea purple wave uzbekistan,/p/terea-purple-wave-uzbekistan,product
+2,terea regular japan,/p/terea-regular-japan,product
+2,terea rich regular,/p/terea-rich-regular-japan,product
+2,terea rich regular dubai,/p/terea-rich-regular-japan,product
 3,terea rich regular price,/p/terea-rich-regular-japan,product
+3,terea rich regular japan,/p/terea-rich-regular-japan,product
 3,terea riviera pearl,/p/terea-riviera-pearl-japan,product
 3,terea riviera pearl dubai,/p/terea-riviera-pearl-japan,product
-3,terea riviera pearl uae,/p/terea-riviera-pearl-japan,product
 3,terea riviera pearl price,/p/terea-riviera-pearl-japan,product
+3,terea riviera pearl japan,/p/terea-riviera-pearl-japan,product
 3,terea ruby regular,/p/terea-ruby-regular-japan,product
 3,terea ruby regular dubai,/p/terea-ruby-regular-japan,product
-3,terea ruby regular uae,/p/terea-ruby-regular-japan,product
 3,terea ruby regular price,/p/terea-ruby-regular-japan,product
-3,terea sienna,/p/terea-sienna-indonesia | /p/terea-sienna-swiss | /p/terea-sienna-uae,shared by 3 editions
-3,terea sienna dubai,/p/terea-sienna-indonesia | /p/terea-sienna-swiss | /p/terea-sienna-uae,shared by 3 editions
-3,terea sienna uae,/p/terea-sienna-indonesia | /p/terea-sienna-swiss | /p/terea-sienna-uae,shared by 3 editions
-3,terea sienna price,/p/terea-sienna-indonesia | /p/terea-sienna-swiss | /p/terea-sienna-uae,shared by 3 editions
-3,terea silver,/p/terea-silver-kazakhstan | /p/terea-silver-kyrgyzstan | /p/terea-silver-swiss | /p/terea-silver-uae | /p/terea-silver-uzbekistan,shared by 5 editions
-3,terea silver dubai,/p/terea-silver-kazakhstan | /p/terea-silver-kyrgyzstan | /p/terea-silver-swiss | /p/terea-silver-uae | /p/terea-silver-uzbekistan,shared by 5 editions
-3,terea silver uae,/p/terea-silver-kazakhstan | /p/terea-silver-kyrgyzstan | /p/terea-silver-swiss | /p/terea-silver-uae | /p/terea-silver-uzbekistan,shared by 5 editions
-3,terea silver price,/p/terea-silver-kazakhstan | /p/terea-silver-kyrgyzstan | /p/terea-silver-swiss | /p/terea-silver-uae | /p/terea-silver-uzbekistan,shared by 5 editions
+3,terea ruby regular japan,/p/terea-ruby-regular-japan,product
+3,terea sienna indonesia,/p/terea-sienna-indonesia,product
+3,terea sienna swiss,/p/terea-sienna-swiss,product
+3,terea sienna uae edition,/p/terea-sienna-uae,product
+3,terea silver kazakhstan,/p/terea-silver-kazakhstan,product
+3,terea silver kyrgyzstan,/p/terea-silver-kyrgyzstan,product
+3,terea silver swiss,/p/terea-silver-swiss,product
+3,terea silver uae edition,/p/terea-silver-uae,product
+3,terea silver uzbekistan,/p/terea-silver-uzbekistan,product
 3,terea smooth regular,/p/terea-smooth-regular-japan,product
 3,terea smooth regular dubai,/p/terea-smooth-regular-japan,product
-3,terea smooth regular uae,/p/terea-smooth-regular-japan,product
 3,terea smooth regular price,/p/terea-smooth-regular-japan,product
-3,terea sun pearl,/p/terea-sun-pearl-indonesia | /p/terea-sun-pearl-japan | /p/terea-sun-pearl-kazakhstan | /p/terea-sun-pearl-kyrgyzstan | /p/terea-sun-pearl-uzbekistan,shared by 5 editions
-3,terea sun pearl dubai,/p/terea-sun-pearl-indonesia | /p/terea-sun-pearl-japan | /p/terea-sun-pearl-kazakhstan | /p/terea-sun-pearl-kyrgyzstan | /p/terea-sun-pearl-uzbekistan,shared by 5 editions
-3,terea sun pearl uae,/p/terea-sun-pearl-indonesia | /p/terea-sun-pearl-japan | /p/terea-sun-pearl-kazakhstan | /p/terea-sun-pearl-kyrgyzstan | /p/terea-sun-pearl-uzbekistan,shared by 5 editions
-3,terea sun pearl price,/p/terea-sun-pearl-indonesia | /p/terea-sun-pearl-japan | /p/terea-sun-pearl-kazakhstan | /p/terea-sun-pearl-kyrgyzstan | /p/terea-sun-pearl-uzbekistan,shared by 5 editions
-4,terea tropical menthol,/p/terea-tropical-menthol-japan,product
-4,terea tropical menthol dubai,/p/terea-tropical-menthol-japan,product
-4,terea tropical menthol uae,/p/terea-tropical-menthol-japan,product
-4,terea tropical menthol price,/p/terea-tropical-menthol-japan,product
-4,terea turquoise menthol,/p/terea-turquoise-menthol-kazakhstan | /p/terea-turquoise-menthol-uae,shared by 2 editions
-4,terea turquoise menthol dubai,/p/terea-turquoise-menthol-kazakhstan | /p/terea-turquoise-menthol-uae,shared by 2 editions
-4,terea turquoise menthol uae,/p/terea-turquoise-menthol-kazakhstan | /p/terea-turquoise-menthol-uae,shared by 2 editions
-4,terea turquoise menthol price,/p/terea-turquoise-menthol-kazakhstan | /p/terea-turquoise-menthol-uae,shared by 2 editions
-4,terea turquoise,/p/terea-turquoise-kyrgyzstan | /p/terea-turquoise-uzbekistan,shared by 2 editions
-4,terea turquoise dubai,/p/terea-turquoise-kyrgyzstan | /p/terea-turquoise-uzbekistan,shared by 2 editions
-4,terea turquoise uae,/p/terea-turquoise-kyrgyzstan | /p/terea-turquoise-uzbekistan,shared by 2 editions
-4,terea turquoise price,/p/terea-turquoise-kyrgyzstan | /p/terea-turquoise-uzbekistan,shared by 2 editions
-4,terea warm regular,/p/terea-warm-regular-japan,product
-4,terea warm regular dubai,/p/terea-warm-regular-japan,product
-4,terea warm regular uae,/p/terea-warm-regular-japan,product
-4,terea warm regular price,/p/terea-warm-regular-japan,product
-4,terea yellow menthol,/p/terea-yellow-menthol-japan,product
-4,terea yellow menthol dubai,/p/terea-yellow-menthol-japan,product
-4,terea yellow menthol uae,/p/terea-yellow-menthol-japan,product
-4,terea yellow menthol price,/p/terea-yellow-menthol-japan,product
-4,terea yellow,/p/terea-yellow-kazakhstan | /p/terea-yellow-kyrgyzstan | /p/terea-yellow-uzbekistan,shared by 3 editions
-4,terea yellow dubai,/p/terea-yellow-kazakhstan | /p/terea-yellow-kyrgyzstan | /p/terea-yellow-uzbekistan,shared by 3 editions
-4,terea yellow uae,/p/terea-yellow-kazakhstan | /p/terea-yellow-kyrgyzstan | /p/terea-yellow-uzbekistan,shared by 3 editions
-4,terea yellow price,/p/terea-yellow-kazakhstan | /p/terea-yellow-kyrgyzstan | /p/terea-yellow-uzbekistan,shared by 3 editions
-4,terea yugen,/p/terea-yugen-indonesia,product
-4,terea yugen dubai,/p/terea-yugen-indonesia,product
-4,terea yugen uae,/p/terea-yugen-indonesia,product
-4,terea yugen price,/p/terea-yugen-indonesia,product
-4,terea amber kazakhstan,/p/terea-amber-kazakhstan,product
-4,terea amber kyrgyzstan,/p/terea-amber-kyrgyzstan,product
-4,terea amber swiss,/p/terea-amber-swiss,product
-4,terea amber uzbekistan,/p/terea-amber-uzbekistan,product
-4,terea apricity indonesia,/p/terea-apricity-indonesia,product
-4,terea black green indonesia,/p/terea-black-green-indonesia,product
-4,terea black menthol japan,/p/terea-black-menthol-japan,product
-4,terea black purple menthol japan,/p/terea-black-purple-menthol-japan,product
-4,terea blue indonesia,/p/terea-blue-indonesia,product
-4,terea bright menthol japan,/p/terea-bright-menthol-japan,product
-4,terea bronze indonesia,/p/terea-bronze-indonesia,product
-4,terea bronze kazakhstan,/p/terea-bronze-kazakhstan,product
-4,terea bronze swiss,/p/terea-bronze-swiss,product
-4,terea fusion menthol japan,/p/terea-fusion-menthol-japan,product
-4,terea green zing kazakhstan,/p/terea-green-zing-kazakhstan,product
-4,terea green zing uzbekistan,/p/terea-green-zing-uzbekistan,product
-4,terea green indonesia,/p/terea-green-indonesia,product
-4,terea menthol japan,/p/terea-menthol-japan,product
-4,terea mint japan,/p/terea-mint-japan,product
-4,terea oasis pearl indonesia,/p/terea-oasis-pearl-indonesia,product
-4,terea oasis pearl japan,/p/terea-oasis-pearl-japan,product
-4,terea provence pearl kazakhstan,/p/terea-provence-pearl-kazakhstan,product
-4,terea provence pearl kyrgyzstan,/p/terea-provence-pearl-kyrgyzstan,product
-4,terea provence pearl uzbekistan,/p/terea-provence-pearl-uzbekistan,product
-4,terea purple menthol kazakhstan,/p/terea-purple-menthol-kazakhstan,product
-4,terea purple wave indonesia,/p/terea-purple-wave-indonesia,product
-4,terea purple wave kyrgyzstan,/p/terea-purple-wave-kyrgyzstan,product
-4,terea purple wave uzbekistan,/p/terea-purple-wave-uzbekistan,product
-4,terea regular japan,/p/terea-regular-japan,product
-4,terea rich regular japan,/p/terea-rich-regular-japan,product
-4,terea riviera pearl japan,/p/terea-riviera-pearl-japan,product
-4,terea ruby regular japan,/p/terea-ruby-regular-japan,product
-4,terea sienna indonesia,/p/terea-sienna-indonesia,product
-4,terea sienna swiss,/p/terea-sienna-swiss,product
-4,terea silver kazakhstan,/p/terea-silver-kazakhstan,product
-4,terea silver kyrgyzstan,/p/terea-silver-kyrgyzstan,product
-4,terea silver swiss,/p/terea-silver-swiss,product
-4,terea silver uzbekistan,/p/terea-silver-uzbekistan,product
-4,terea smooth regular japan,/p/terea-smooth-regular-japan,product
-4,terea sun pearl indonesia,/p/terea-sun-pearl-indonesia,product
-4,terea sun pearl japan,/p/terea-sun-pearl-japan,product
-4,terea sun pearl kazakhstan,/p/terea-sun-pearl-kazakhstan,product
-4,terea sun pearl kyrgyzstan,/p/terea-sun-pearl-kyrgyzstan,product
-4,terea sun pearl uzbekistan,/p/terea-sun-pearl-uzbekistan,product
-4,terea tropical menthol japan,/p/terea-tropical-menthol-japan,product
-4,terea turquoise menthol kazakhstan,/p/terea-turquoise-menthol-kazakhstan,product
-4,terea turquoise kyrgyzstan,/p/terea-turquoise-kyrgyzstan,product
-4,terea turquoise uzbekistan,/p/terea-turquoise-uzbekistan,product
-4,terea warm regular japan,/p/terea-warm-regular-japan,product
-4,terea yellow menthol japan,/p/terea-yellow-menthol-japan,product
-4,terea yellow kazakhstan,/p/terea-yellow-kazakhstan,product
-4,terea yellow kyrgyzstan,/p/terea-yellow-kyrgyzstan,product
-4,terea yellow uzbekistan,/p/terea-yellow-uzbekistan,product
-4,terea yugen indonesia,/p/terea-yugen-indonesia,product
+3,terea smooth regular japan,/p/terea-smooth-regular-japan,product
+3,terea sun pearl indonesia,/p/terea-sun-pearl-indonesia,product
+3,terea sun pearl japan,/p/terea-sun-pearl-japan,product
+3,terea sun pearl kazakhstan,/p/terea-sun-pearl-kazakhstan,product
+3,terea sun pearl kyrgyzstan,/p/terea-sun-pearl-kyrgyzstan,product
+3,terea sun pearl uzbekistan,/p/terea-sun-pearl-uzbekistan,product
+3,terea tropical menthol,/p/terea-tropical-menthol-japan,product
+3,terea tropical menthol dubai,/p/terea-tropical-menthol-japan,product
+3,terea tropical menthol price,/p/terea-tropical-menthol-japan,product
+3,terea tropical menthol japan,/p/terea-tropical-menthol-japan,product
+3,terea turquoise menthol kazakhstan,/p/terea-turquoise-menthol-kazakhstan,product
+3,terea turquoise menthol uae edition,/p/terea-turquoise-menthol-uae,product
+3,terea turquoise kyrgyzstan,/p/terea-turquoise-kyrgyzstan,product
+3,terea turquoise uzbekistan,/p/terea-turquoise-uzbekistan,product
+3,terea warm regular,/p/terea-warm-regular-japan,product
+3,terea warm regular dubai,/p/terea-warm-regular-japan,product
+3,terea warm regular price,/p/terea-warm-regular-japan,product
+3,terea warm regular japan,/p/terea-warm-regular-japan,product
+3,terea yellow menthol,/p/terea-yellow-menthol-japan,product
+3,terea yellow menthol dubai,/p/terea-yellow-menthol-japan,product
+3,terea yellow menthol price,/p/terea-yellow-menthol-japan,product
+3,terea yellow menthol japan,/p/terea-yellow-menthol-japan,product
+3,terea yellow kazakhstan,/p/terea-yellow-kazakhstan,product
+3,terea yellow kyrgyzstan,/p/terea-yellow-kyrgyzstan,product
+3,terea yellow uzbekistan,/p/terea-yellow-uzbekistan,product
+3,terea yugen,/p/terea-yugen-indonesia,product
+3,terea yugen dubai,/p/terea-yugen-indonesia,product
+3,terea yugen price,/p/terea-yugen-indonesia,product
+3,terea yugen indonesia,/p/terea-yugen-indonesia,product
