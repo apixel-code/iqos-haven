@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { OrderTracking } from "@/components/order-tracking";
+import { ClarityMask } from "@/components/clarity-mask";
 import { SITE } from "@/lib/site";
 import { storeInfo } from "@/lib/store/server";
 
@@ -16,5 +17,9 @@ export const metadata: Metadata = {
  */
 export default async function TrackPage() {
   const { whatsappNumber } = await storeInfo();
-  return <OrderTracking whatsappNumber={whatsappNumber} />;
+  return (
+    <ClarityMask>
+      <OrderTracking whatsappNumber={whatsappNumber} />
+    </ClarityMask>
+  );
 }

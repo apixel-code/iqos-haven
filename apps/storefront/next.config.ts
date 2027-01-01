@@ -7,17 +7,18 @@ const securityHeaders = [
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
   // Report-only for now (security report 2026-11-16, ADR 0122): browsers log what the policy
   // would block, nothing is blocked. Inline scripts are the age gate's and Next.js's own plus
-  // the GTM snippet; Google Tag Manager / Analytics are the only third parties. Images come
+  // the GTM and Clarity snippets; Google Tag Manager / Analytics and Microsoft Clarity are the
+  // only third parties. Images come
   // from the signed media host, whose name differs per environment, hence `https:`.
   {
     key: "Content-Security-Policy-Report-Only",
     value: [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com",
+      "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.clarity.ms",
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: blob: https:",
       "font-src 'self' data:",
-      "connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com",
+      "connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.clarity.ms https://c.bing.com",
       "frame-src https://www.googletagmanager.com",
       "object-src 'none'",
       "base-uri 'self'",

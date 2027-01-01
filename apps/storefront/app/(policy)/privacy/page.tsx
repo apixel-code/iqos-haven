@@ -79,6 +79,13 @@ export default function PrivacyPage() {
           We count anonymous page and product views to understand what shoppers look for. These
           counts do not include your name, phone, email or address.
         </p>
+        <p>
+          We also use Google Analytics and Microsoft Clarity to see how visitors use the store:
+          which pages they open, where they click and how far they scroll. Microsoft Clarity can
+          replay a visit as a recording. On the checkout, order confirmation, order tracking and
+          review pages the text is hidden from these tools, so your name, phone, email and address
+          are not sent to them.
+        </p>
       </PolicySection>
 
       <PolicySection id="sharing" title="4. Who we share it with">
@@ -90,6 +97,7 @@ export default function PrivacyPage() {
           <li>our staff and couriers, to confirm and deliver your order;</li>
           <li>our email provider, to send your order confirmation;</li>
           <li>our hosting and backup providers, which store our data securely;</li>
+          <li>Google and Microsoft, for the visit statistics described above;</li>
           <li>authorities, when the law requires it.</li>
         </ul>
       </PolicySection>
