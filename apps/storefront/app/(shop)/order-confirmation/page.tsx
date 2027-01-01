@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { OrderConfirmation } from "@/components/order-confirmation";
+import { ClarityMask } from "@/components/clarity-mask";
 import { SITE } from "@/lib/site";
 import { storeInfo } from "@/lib/store/server";
 
@@ -17,5 +18,9 @@ export const metadata: Metadata = {
  */
 export default async function OrderConfirmationPage() {
   const { whatsappNumber } = await storeInfo();
-  return <OrderConfirmation whatsappNumber={whatsappNumber} />;
+  return (
+    <ClarityMask>
+      <OrderConfirmation whatsappNumber={whatsappNumber} />
+    </ClarityMask>
+  );
 }

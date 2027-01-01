@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { analyticsEnabled, GTM_ID, gtmNoscriptSrc, gtmSnippet } from "./analytics";
+import {
+  analyticsEnabled,
+  CLARITY_ID,
+  claritySnippet,
+  GTM_ID,
+  gtmNoscriptSrc,
+  gtmSnippet,
+} from "./analytics";
 
 describe("Google Tag Manager", () => {
   it("loads only on the production storefront", () => {
@@ -14,5 +21,14 @@ describe("Google Tag Manager", () => {
     expect(snippet).toContain("https://www.googletagmanager.com/gtm.js?id=");
     expect(gtmNoscriptSrc(GTM_ID)).toBe("https://www.googletagmanager.com/ns.html?id=GTM-M2VQ9GCR");
     expect(() => gtmSnippet("GTM-x');alert(1);//")).toThrow();
+  });
+});
+
+describe("Microsoft Clarity", () => {
+  it("uses Microsoft's snippet with the store's project ID", () => {
+    const snippet = claritySnippet(CLARITY_ID);
+    expect(snippet).toContain('"clarity","script","102bbrdco1r"');
+    expect(snippet).toContain("https://www.clarity.ms/tag/");
+    expect(() => claritySnippet('x");alert(1);//')).toThrow();
   });
 });

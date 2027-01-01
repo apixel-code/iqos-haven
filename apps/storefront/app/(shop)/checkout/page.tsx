@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CheckoutView } from "@/components/checkout-view";
+import { ClarityMask } from "@/components/clarity-mask";
 import { Breadcrumbs, PageHead } from "@/components/listing";
 import { SITE } from "@/lib/site";
 import { storeInfo } from "@/lib/store/server";
@@ -29,7 +30,9 @@ export default async function CheckoutPage() {
       />
       <PageHead title="Checkout" lead="Guest checkout. Four short steps, no account." />
       {checkoutOpen ? (
-        <CheckoutView />
+        <ClarityMask>
+          <CheckoutView />
+        </ClarityMask>
       ) : (
         <div className="co-wait">
           <p className="muted">Checkout is not open yet.</p>

@@ -7,7 +7,14 @@ import type { ReactNode } from "react";
 import { LegacyCleanup } from "@/components/legacy-cleanup";
 import { poppins } from "./fonts/poppins";
 import { ageGate } from "@/lib/age/runtime";
-import { analyticsEnabled, GTM_ID, gtmNoscriptSrc, gtmSnippet } from "@/lib/analytics";
+import {
+  analyticsEnabled,
+  CLARITY_ID,
+  claritySnippet,
+  GTM_ID,
+  gtmNoscriptSrc,
+  gtmSnippet,
+} from "@/lib/analytics";
 import { INDEXABLE_HEADER } from "@/lib/seo-policy";
 import { SHARE, SITE } from "@/lib/site";
 
@@ -60,12 +67,13 @@ export const viewport: Viewport = {
 const RELOAD_STARTS_AT_TOP = `(function(){try{if(!("scrollRestoration" in history))return;var h=history;addEventListener("pagehide",function(){h.scrollRestoration="manual"});var n=performance.getEntriesByType("navigation")[0];var reload=n&&n.type==="reload";var top=function(){if(reload)window.scrollTo(0,0)};top();document.addEventListener("DOMContentLoaded",top);addEventListener("load",function(){top();setTimeout(function(){h.scrollRestoration="auto"},0)})}catch(e){}})();`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
-  // Google Tag Manager on the production storefront only (lib/analytics.ts).
+  // Google Tag Manager and Microsoft Clarity on the production storefront only (lib/analytics.ts).
   const gtm = analyticsEnabled(ageGate().runtime.origins[0]);
   return (
     <html lang="en" className={poppins.variable}>
       <head>
         {gtm && <script dangerouslySetInnerHTML={{ __html: gtmSnippet(GTM_ID) }} />}
+        {gtm && <script dangerouslySetInnerHTML={{ __html: claritySnippet(CLARITY_ID) }} />}
         <script dangerouslySetInnerHTML={{ __html: RELOAD_STARTS_AT_TOP }} />
       </head>
       <body>

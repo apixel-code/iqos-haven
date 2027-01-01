@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ReviewView } from "@/components/review-view";
+import { ClarityMask } from "@/components/clarity-mask";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -15,5 +16,9 @@ export const metadata: Metadata = {
  * routing gate like every shop page; the age question keeps the link's fragment.
  */
 export default function ReviewPage() {
-  return <ReviewView />;
+  return (
+    <ClarityMask>
+      <ReviewView />
+    </ClarityMask>
+  );
 }
