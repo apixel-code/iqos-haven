@@ -210,10 +210,12 @@ describe("admin order list and snapshot detail through the real API and PostgreS
     );
     expect(next.items).toHaveLength(1);
     expect(next.items[0]!.id).not.toBe(page.items[0]!.id);
+    // A window around the test run, not fixed dates: the seeded orders are placed now.
+    const day = 24 * 60 * 60 * 1000;
+    const from = new Date(Date.now() - day).toISOString();
+    const to = new Date(Date.now() + day).toISOString();
     const confirmed = adminOrdersResponseSchema.parse(
-      await (
-        await call("?status=confirmed&from=2026-01-01T00:00:00.000Z&to=2027-01-01T00:00:00.000Z")
-      ).json(),
+      await (await call(`?status=confirmed&from=${from}&to=${to}`)).json(),
     );
     expect(confirmed.items.map((item) => item.id)).toEqual([second.orderId]);
     expect(confirmed.items[0]).toMatchObject({ itemCount: 1, customer: { name: "Seed Customer" } });
