@@ -119,7 +119,7 @@ check(
 await page.goto(base + "/cart");
 await page.getByLabel("Delivery area").selectOption({ index: 1 });
 await page.getByText("Total", { exact: true }).waitFor();
-const link = page.getByRole("link", { name: "Checkout · Cash on delivery" });
+const link = page.getByRole("link", { name: "Checkout · All payment methods accepted" });
 await link.waitFor({ timeout: 10000 });
 check(true, "cart page offers checkout once the total is accepted");
 await link.click();

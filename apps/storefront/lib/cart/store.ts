@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { item, pushEcommerce } from "@/lib/analytics-events";
 import { track } from "@/lib/telemetry/client";
 import {
   addLine,
@@ -77,6 +78,19 @@ export function addToCart(line: Omit<CartLine, "quantity">, quantity: number): A
   const result = addLine(read(), line, quantity);
   if (result.cart !== cached.cart) write(result.cart);
   trackChange(line.variantId, before, result.quantity);
+  if (result.quantity > before)
+    pushEcommerce("add_to_cart", {
+      items: [
+        item({
+          slug: line.productSlug,
+          name: line.snapshot.name,
+          brand: line.snapshot.brand,
+          options: line.snapshot.options,
+          priceFils: line.snapshot.priceFils,
+          quantity: result.quantity - before,
+        }),
+      ],
+    });
   return result;
 }
 
