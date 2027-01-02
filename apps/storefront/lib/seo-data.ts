@@ -22,9 +22,17 @@ const amount = (fils: number) => `${Math.floor(fils / 100)}.${String(fils % 100)
 export function deliveryDays(etaText: string | null): { min: number; max: number } | null {
   if (!etaText) return null;
   const range = /(\d+)\s*(?:[–-]|to)\s*(\d+)\s*(?:working\s+|business\s+)?days?/i.exec(etaText);
-  if (range) return { min: Number(range[1]), max: Number(range[2]) };
   const single = /(\d+)\s*(?:working\s+|business\s+)?days?/i.exec(etaText);
-  return single ? { min: Number(single[1]), max: Number(single[1]) } : null;
+  const days = range
+    ? { min: Number(range[1]), max: Number(range[2]) }
+    : single
+      ? { min: Number(single[1]), max: Number(single[1]) }
+      : null;
+  // "Same-day in Dubai …; 1–2 days to other emirates" (Marina, 2027-01-02): the whole-UAE range
+  // starts at 0 and ends at the slowest day count, or is 0 alone when only same day is promised.
+  const sameDay = /\bsame[\s-]?day\b|\bwithin\s+\d+\s*(?:hours?|hrs?)\b/i.test(etaText);
+  if (!sameDay) return days;
+  return { min: 0, max: days?.max ?? 0 };
 }
 
 /**

@@ -158,6 +158,11 @@ describe("offer terms and store profiles (SEO audit 2026-12-06)", () => {
     expect(deliveryDays("2 to 3 working days")).toEqual({ min: 2, max: 3 });
     expect(deliveryDays("Next day: 1 day")).toEqual({ min: 1, max: 1 });
     expect(deliveryDays("Same evening")).toBeNull();
+    expect(
+      deliveryDays("Same-day delivery in Dubai within 1 hour; 1–2 days to other emirates."),
+    ).toEqual({ min: 0, max: 2 });
+    expect(deliveryDays("Same-day delivery in Dubai within 1 hour.")).toEqual({ min: 0, max: 0 });
+    expect(deliveryDays("Delivered within 3 hours")).toEqual({ min: 0, max: 0 });
     expect(deliveryDays(null)).toBeNull();
   });
 
