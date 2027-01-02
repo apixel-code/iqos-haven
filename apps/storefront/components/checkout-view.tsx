@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import { PAYMENT_METHOD_LABELS, type PaymentMethod } from "@ih/contracts";
 import { useFreshCart } from "@/lib/cart/fresh";
 import { clearCart } from "@/lib/cart/store";
+import { item, pushEcommerce } from "@/lib/analytics-events";
 import { currentAttempt, endAttempt } from "@/lib/checkout/attempt";
 import { rememberedPlaced, rememberPlaced } from "@/lib/checkout/confirmation";
 import { rememberChoice, rememberedChoice, type QuoteChoice } from "@/lib/checkout/memory";
@@ -183,6 +184,24 @@ export function CheckoutView() {
   const summary = useRef<HTMLDivElement>(null);
   // Blocks a second press while the first is on its way, before React has re-rendered.
   const sending = useRef(false);
+  // GTM `begin_checkout` once per visit to this page, from the cart lines (never the form).
+  const checkoutStarted = useRef(false);
+  useEffect(() => {
+    if (!mounted || checkoutStarted.current || cart.lines.length === 0) return;
+    checkoutStarted.current = true;
+    pushEcommerce("begin_checkout", {
+      items: cart.lines.map((line) =>
+        item({
+          slug: line.productSlug,
+          name: line.snapshot.name,
+          brand: line.snapshot.brand,
+          options: line.snapshot.options,
+          priceFils: line.snapshot.priceFils,
+          quantity: line.quantity,
+        }),
+      ),
+    });
+  }, [mounted, cart.lines]);
 
   const onChoice = useCallback((next: QuoteChoice) => {
     rememberChoice(next);

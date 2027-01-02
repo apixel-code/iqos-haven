@@ -148,7 +148,7 @@ try {
   await page.screenshot({ path: join(shots, "cart-360.png"), fullPage: true });
 
   // Checkout on a phone: the summary folds away with the amount in its title (G-S8).
-  await page.getByRole("link", { name: "Checkout · Cash on delivery" }).click();
+  await page.getByRole("link", { name: "Checkout · All payment methods accepted" }).click();
   await page.getByRole("heading", { name: "Contact" }).waitFor();
   const folded = page.locator("details.sumdet");
   check(await folded.isVisible(), "phones show the folded summary");
@@ -206,7 +206,7 @@ try {
   const panel = await wide.page.locator(".cart-page > aside").boundingBox();
   check(lines && panel && panel.x >= lines.x + lines.width, "cart: summary beside the lines");
   await wide.page.screenshot({ path: join(shots, "cart-1280.png"), fullPage: true });
-  await wide.page.getByRole("link", { name: "Checkout · Cash on delivery" }).click();
+  await wide.page.getByRole("link", { name: "Checkout · All payment methods accepted" }).click();
   await wide.page.getByRole("heading", { name: "Contact" }).waitFor();
   check(
     await wide.page.locator("aside.co-sum-d").isVisible(),

@@ -14,6 +14,7 @@ import {
 } from "@/lib/checkout/confirmation";
 import { PAYMENT_METHOD_LABELS, PAYMENT_METHOD_NEXT_STEP } from "@ih/contracts";
 import { SITE } from "@/lib/site";
+import { item, pushEcommerce, dirhams } from "@/lib/analytics-events";
 import { WHATSAPP_MESSAGES } from "@/lib/whatsapp";
 import { WhatsAppLink } from "./whatsapp-link";
 import { Icon } from "@/components/icons";
@@ -64,6 +65,27 @@ export function OrderConfirmation({ whatsappNumber }: { whatsappNumber: string |
       });
     return () => controller.abort();
   }, [attempt]);
+
+  // GTM `purchase` from the API's snapshot: order number and amounts, never the address.
+  // GA4 counts one purchase per transaction_id, so a reload within the cookie's life is harmless.
+  const shown = view?.kind === "shown" ? view.order : null;
+  useEffect(() => {
+    if (!shown) return;
+    pushEcommerce("purchase", {
+      transaction_id: shown.orderNumber,
+      value: dirhams(shown.totalFils - shown.deliveryFeeFils),
+      shipping: dirhams(shown.deliveryFeeFils),
+      discount: dirhams(shown.discountFils),
+      items: shown.items.map((line) =>
+        item({
+          name: line.name,
+          options: Object.values(line.attributes).join(", "),
+          priceFils: line.unitPriceFils,
+          quantity: line.quantity,
+        }),
+      ),
+    });
+  }, [shown]);
 
   if (!view)
     return (

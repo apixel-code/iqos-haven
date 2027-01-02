@@ -5,6 +5,7 @@ import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import type { StoreProductResponse } from "@ih/contracts";
 import { CART_LIMITS } from "@/lib/cart/cart";
 import { addToCart } from "@/lib/cart/store";
+import { item, pushEcommerce } from "@/lib/analytics-events";
 import { announceVariant, variantThumb } from "@/lib/store/flavour-picture";
 import { discountPercent } from "@/lib/store/listing";
 import { toast } from "@/lib/ui/toast";
@@ -95,6 +96,22 @@ export function BuyBox({
     const timer = window.setTimeout(() => setAdded(false), ADDED_MS);
     return () => window.clearTimeout(timer);
   }, [added]);
+  // GTM `view_item` once per product page (not the quick-add sheet), at its lowest price.
+  useEffect(() => {
+    if (compact) return;
+    const from = Math.min(...product.variants.map((entry) => entry.priceFils));
+    pushEcommerce("view_item", {
+      items: [
+        item({
+          slug: product.slug,
+          name: product.name,
+          brand: product.brand.name,
+          priceFils: Number.isFinite(from) ? from : 0,
+          quantity: 1,
+        }),
+      ],
+    });
+  }, [compact, product]);
   const formId = useId();
   const mainAdd = useRef<HTMLButtonElement>(null);
   const root = useRef<HTMLDivElement>(null);

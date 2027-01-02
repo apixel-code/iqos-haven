@@ -4,6 +4,7 @@ import "./globals.css";
 import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
 import type { ReactNode } from "react";
+import { AnalyticsClicks } from "@/components/analytics-clicks";
 import { LegacyCleanup } from "@/components/legacy-cleanup";
 import { poppins } from "./fonts/poppins";
 import { ageGate } from "@/lib/age/runtime";
@@ -89,6 +90,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           </noscript>
         )}
         <LegacyCleanup />
+        {gtm && <AnalyticsClicks />}
         {children}
       </body>
     </html>
